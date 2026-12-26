@@ -2,7 +2,14 @@
 <html lang="en">
 <head>
 <meta charset="utf-8">
-<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="author" content="Remote Home Inventory Service">
+<meta name="keywords" content="home inventory service, home inventory for insurance, remote home inventory, contents inventory, home inventory checklist, insurance claim preparation, estate inventory, moving inventory">
+<meta name="geo.region" content="US">
+<meta property="og:site_name" content="Remote Home Inventory Service">
+<meta property="og:locale" content="en_US">
+<meta name="twitter:title" content="Remote Home Inventory Service — Done For You From Phone Videos">
+<meta name="twitter:description" content="Send phone videos of each room. Receive a room-by-room inventory report with estimated replacement values. Flat $149–$399, anywhere in the US.">
 <title>Remote Home Inventory Service — Done For You From Phone Videos | $149–$399</title>
 <meta name="description" content="No home visit. Send phone videos of each room and receive a room-by-room home inventory report with photo references and estimated replacement values — for insurance claim preparation, moving and estate records. Flat pricing $149–$399.">
 <meta name="robots" content="index,follow">
@@ -13,6 +20,8 @@
 <meta property="og:url" content="https://u7olmi.github.io/creator-tools/home-inventory/">
 <meta name="twitter:card" content="summary">
 <meta name="theme-color" content="#0a0908">
+<link rel="preconnect" href="https://cdn.jsdelivr.net" crossorigin>
+<link rel="dns-prefetch" href="https://cdn.jsdelivr.net">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Italiana&family=Cormorant+Garamond:ital,wght@0,300;0,400;0,500;1,300;1,400&family=Inter:wght@200;300;400;500&display=swap" rel="stylesheet">
@@ -45,7 +54,17 @@ h2 em,h1 em{font-style:italic;color:var(--gold);font-weight:300}
 .lede{font-size:17px;color:var(--muted);max-width:540px}
 section{padding:160px 0;background:var(--paper);position:relative}
 .chapter{font-family:var(--serif);font-style:italic;font-size:19px;color:var(--gold);letter-spacing:.14em}
-.reveal{opacity:0;transform:translateY(44px);transition:opacity 1.2s ease,transform 1.2s cubic-bezier(.16,.8,.24,1)}
+.reveal{opacity:0;transform:translateY(36px);transition:opacity 1.1s cubic-bezier(.22,1,.36,1),transform 1.1s cubic-bezier(.22,1,.36,1);will-change:opacity,transform}
+.reveal.in{will-change:auto}
+body{text-rendering:optimizeLegibility}
+.hero h1{text-shadow:0 2px 40px rgba(0,0,0,.45)}
+.btn{transition:all .45s cubic-bezier(.22,1,.36,1)}
+.btn:active{transform:scale(.97)}
+.feat,.plan{transition:all .6s cubic-bezier(.22,1,.36,1)}
+.feat:hover{transform:translateY(-4px);box-shadow:0 30px 60px -30px rgba(22,19,16,.25)}
+summary{transition:color .3s}summary:hover{color:var(--gold)}
+details p{animation:fade .5s cubic-bezier(.22,1,.36,1)}
+:focus-visible{outline:1px solid var(--gold);outline-offset:3px}
 .reveal.in{opacity:1;transform:none}
 @media(prefers-reduced-motion:reduce){.reveal{opacity:1;transform:none;transition:none}html{scroll-behavior:auto}}
 /* ——— header: restraint, like a private house ——— */
@@ -86,7 +105,7 @@ background:radial-gradient(1000px 560px at 78% 22%,rgba(176,141,87,.22),transpar
 .scroll-cue{position:absolute;left:50%;bottom:34px;transform:translateX(-50%);z-index:3;text-align:center;font-size:9px;letter-spacing:.5em;text-transform:uppercase;color:rgba(244,238,225,.55)}
 .scroll-cue::after{content:"";display:block;width:1px;height:52px;margin:14px auto 0;background:linear-gradient(var(--gold2),transparent);animation:drip 2.6s ease-in-out infinite}
 @keyframes drip{0%{transform:scaleY(0);transform-origin:top}55%{transform:scaleY(1);transform-origin:top}56%{transform-origin:bottom}100%{transform:scaleY(0);transform-origin:bottom}}
-.tag3d{position:absolute;z-index:2;transform:translate(-50%,-130%);pointer-events:none;white-space:nowrap;
+.tag3d{position:absolute;left:0;top:0;z-index:2;transform:translate(-50%,-130%);will-change:transform,opacity;pointer-events:none;white-space:nowrap;
 font-size:9px;letter-spacing:.3em;text-transform:uppercase;color:var(--ivory);background:rgba(10,9,8,.55);border:1px solid rgba(214,188,138,.55);padding:9px 14px;backdrop-filter:blur(4px);transition:opacity .4s}
 .tag3d b{font-family:var(--serif);font-size:16px;letter-spacing:.04em;text-transform:none;color:var(--gold2);font-weight:500;margin-left:8px}
 .tag3d::after{content:"";position:absolute;left:50%;top:100%;width:1px;height:26px;background:linear-gradient(rgba(214,188,138,.8),transparent)}
@@ -220,10 +239,30 @@ footer{background:var(--black);color:rgba(244,238,225,.48);border-top:1px solid 
  td:first-child{white-space:normal;min-width:130px}
 }
 @media(min-width:1600px){.wrap{max-width:1400px}.hero h1{font-size:132px}}
-@media(hover:none){.plan:hover{transform:none}}
+@media(hover:none){.plan:hover{transform:none}.feat:hover{transform:none}}
+@media(max-width:480px){
+ .wrap{padding:0 22px}
+ .hero-copy{left:22px;right:22px;bottom:16svh}
+ .hero h1{font-size:clamp(38px,11.5vw,52px)}
+ .hero-cta .btn{width:100%;text-align:center}
+ .style-switch{right:22px;top:84px;gap:6px}
+ .style-switch button{padding:8px 12px}
+ .stats{grid-template-columns:1fr}
+ .stats div{padding:34px 6px;border-left:0}
+ .steps{gap:0}.step{padding:40px 0 6px;margin-right:0}
+ .who,.feats,.trust{gap:28px}
+ .demo-total b{font-size:44px}
+ #run,#reset{width:100%;margin:0 0 12px!important;text-align:center}
+ .sticky-cta{left:14px;right:14px;bottom:calc(14px + env(safe-area-inset-bottom))}
+ footer{padding-bottom:130px}
+ .final h2{font-size:clamp(40px,12vw,58px)}
+ .final .btn{width:100%;text-align:center;padding:18px 20px}
+}
+@media(max-width:760px){.hero-scroll{height:200vh}}
 </style>
 </head>
 <body id="top">
+<a href="#how" style="position:absolute;left:-9999px" onfocus="this.style.left='12px'">Skip to content</a>
 <header><div class="nav">
 <a class="logo" href="#top">Home Inventory<small>Remote · Done for you</small></a>
 <nav class="links"><a href="#how">How it works</a><a href="#scan">Live demo</a><a href="#pricing">Pricing</a><a href="#faq">FAQ</a><a class="cta-link" href="#book" style="color:var(--gold2)">Get my quote</a></nav>
@@ -256,7 +295,8 @@ footer{background:var(--black);color:rgba(244,238,225,.48);border-top:1px solid 
 <div class="scroll-cue" id="scrollCue">Scroll to enter</div>
 </div>
 </div>
-<section style="padding:110px 0"><div class="wrap"><div class="stats reveal">
+<main>
+<section aria-label="Home inventory statistics" style="padding:110px 0"><div class="wrap"><div class="stats reveal">
 <div><b><span data-count="53">0</span><i>%</i></b><span>of US homeowners have no home inventory at all (Triple-I / Munich Re survey)</span></div>
 <div><b>$249<i>–</i>$1,500+</b><span>what local in-home inventory services typically charge</span></div>
 <div><b>5<i>–</i>7 <i>days</i></b><span>typical delivery target after complete upload, confirmed at booking</span></div>
@@ -302,7 +342,7 @@ footer{background:var(--black);color:rgba(244,238,225,.48);border-top:1px solid 
 <div><div class="chapter">Chapter III</div><div class="eyebrow" style="margin-top:10px">Sample report</div><h2>What lands in <em>your inbox</em></h2></div>
 <p class="lede">A short excerpt from a fictional demo home. Your report covers every room, with photo references for each item.</p>
 </div>
-<div class="reveal"><table>
+<div class="reveal"><table aria-label="Sample home inventory report excerpt">
 <tr><th>Room</th><th>Item</th><th>Brand / model (if visible)</th><th class="num">Est. replacement</th></tr>
 <tr><td>Living room</td><td>65″ 4K TV</td><td>Samsung QLED</td><td class="num">$899</td></tr>
 <tr><td>Living room</td><td>3-seat sofa</td><td>—</td><td class="num">$1,200</td></tr>
@@ -321,7 +361,7 @@ footer{background:var(--black);color:rgba(244,238,225,.48);border-top:1px solid 
 <div><div class="eyebrow">Honest comparison</div><h2>Why not an app —<br><em>or a local crew?</em></h2></div>
 <p class="lede">Apps still make you do all the cataloging. Local services send a stranger through your home and charge accordingly. This is the middle path.</p>
 </div>
-<div class="reveal"><table class="cmp">
+<div class="reveal"><table class="cmp" aria-label="Comparison of home inventory options">
 <tr><th></th><th class="us">This service</th><th>DIY inventory app</th><th>Local in-home service</th></tr>
 <tr><td>Who does the cataloging?</td><td class="us">We do</td><td>You do</td><td>They do</td></tr>
 <tr><td>Stranger in your home?</td><td class="us">No</td><td>No</td><td>Yes</td></tr>
@@ -415,6 +455,7 @@ footer{background:var(--black);color:rgba(244,238,225,.48);border-top:1px solid 
 <p style="margin-top:36px;font-size:12px;letter-spacing:.3em;text-transform:uppercase;color:rgba(246,241,231,.5)">Flat $149–$399 · Annual update $49/year · Anywhere in the US</p>
 </div></div>
 
+</main>
 <footer><div class="wrap"><div class="foot">
 <div>Free guide: <a href="../guide-home-inventory-for-insurance.html">How to Make a Home Inventory for Insurance — room-by-room checklist</a></div>
 <div>Remote Home Inventory Service · Estimates only, not appraisals · No insurance claim outcome is guaranteed · Statistic: Triple-I / Munich Re homeowner survey</div>
@@ -432,9 +473,8 @@ $$('[data-count]').forEach(el=>cio.observe(el));
 /* cinematic scroll: progress 0..1 through the pinned hero, read by the 3D scene */
 window.__heroProgress=0;
 const heroScroll=$('#heroScroll'),heroCopy=$('#heroCopy'),heroCopy2=$('#heroCopy2'),cue=$('#scrollCue');
-function onScroll(){
-  const r=heroScroll.getBoundingClientRect(),total=heroScroll.offsetHeight-innerHeight;
-  const p=Math.max(0,Math.min(1,-r.top/Math.max(1,total)));
+let scrollTicking=false,smoothP=0,targetP=0;
+function applyScroll(p){
   window.__heroProgress=p;
   const fadeOut=Math.max(0,1-p*2.6),fadeIn=Math.max(0,Math.min(1,(p-.45)*2.6));
   heroCopy.style.opacity=fadeOut;heroCopy.style.transform=`translateY(${-p*70}px)`;
@@ -442,7 +482,17 @@ function onScroll(){
   if(heroCopy2){heroCopy2.style.opacity=fadeIn;heroCopy2.style.transform=`translateY(${(1-fadeIn)*44}px)`}
   cue.style.opacity=Math.max(0,1-p*5);
 }
-addEventListener('scroll',onScroll,{passive:true});onScroll();
+function onScroll(){
+  const r=heroScroll.getBoundingClientRect(),total=heroScroll.offsetHeight-innerHeight;
+  targetP=Math.max(0,Math.min(1,-r.top/Math.max(1,total)));
+  if(!scrollTicking){scrollTicking=true;requestAnimationFrame(lerpScroll);}
+}
+function lerpScroll(){
+  smoothP+=(targetP-smoothP)*.14;
+  if(Math.abs(targetP-smoothP)<.0005){smoothP=targetP;applyScroll(smoothP);scrollTicking=false;return;}
+  applyScroll(smoothP);requestAnimationFrame(lerpScroll);
+}
+addEventListener('scroll',onScroll,{passive:true});onScroll();applyScroll(0);
 /* room-scan demo */
 const DATA={
 "Living room":[["65″ 4K TV","Samsung QLED",899],["3-seat sofa","Fabric, good condition",1200],["Floor lamp","Brass",180],["Artwork","Framed print",240]],
@@ -480,7 +530,9 @@ const reduced=matchMedia('(prefers-reduced-motion: reduce)').matches;
 let renderer;
 try{renderer=new THREE.WebGLRenderer({canvas,antialias:true,alpha:true});}
 catch(e){canvas.style.display='none';throw e;}
-renderer.setPixelRatio(Math.min(devicePixelRatio,2));
+const isMobile=matchMedia('(max-width:760px)').matches||navigator.hardwareConcurrency<=4;
+renderer.setPixelRatio(Math.min(devicePixelRatio,isMobile?1.5:2));
+renderer.powerPreference='high-performance';
 renderer.shadowMap.enabled=true;renderer.shadowMap.type=THREE.PCFSoftShadowMap;
 renderer.toneMapping=THREE.ACESFilmicToneMapping;renderer.toneMappingExposure=1.12;
 const scene=new THREE.Scene();
@@ -612,12 +664,12 @@ for(const[r,y,n]of[[1.55,0,26],[1.05,.62,18],[.58,1.12,12]]){
   flame.position.set(Math.cos(a)*r,y+.4,Math.sin(a)*r);chand.add(flame);}}
 const chandLight=new THREE.PointLight(0xffe2b0,42,22,1.7);
 chandLight.position.set(0,6.7,-2.4);chandLight.castShadow=true;
-chandLight.shadow.mapSize.set(1024,1024);scene.add(chandLight);
+chandLight.shadow.mapSize.set(isMobile?512:1024,isMobile?512:1024);scene.add(chandLight);
 scene.add(new THREE.AmbientLight(0xffe8c8,.5));
 const moonLight=new THREE.DirectionalLight(0x9db8dd,.7);moonLight.position.set(4,8,-6);scene.add(moonLight);
 const sunLight=new THREE.DirectionalLight(0xfff1d6,0);sunLight.position.set(-6,9,4);scene.add(sunLight);
 /* gold dust */
-const dustGeo=new THREE.BufferGeometry(),dustN=420,dustPos=new Float32Array(dustN*3);
+const dustGeo=new THREE.BufferGeometry(),dustN=isMobile?180:420,dustPos=new Float32Array(dustN*3);
 for(let i=0;i<dustN;i++){dustPos[i*3]=(Math.random()-.5)*16;dustPos[i*3+1]=Math.random()*8;
  dustPos[i*3+2]=-7+Math.random()*13;}
 dustGeo.setAttribute('position',new THREE.BufferAttribute(dustPos,3));
@@ -642,27 +694,37 @@ function applyStyle(name){style=STYLES[name];
 document.querySelectorAll('.style-switch button').forEach(b=>
  b.addEventListener('click',()=>applyStyle(b.dataset.style)));
 /* drag to look around */
-let yaw=0,pitch=0,tYaw=0,tPitch=0,drag=false,sx=0,sy=0;
+let yaw=0,pitch=0,tYaw=0,tPitch=0,drag=false,sx=0,sy=0,vYaw=0,vPitch=0;
 canvas.addEventListener('pointerdown',e=>{drag=true;sx=e.clientX;sy=e.clientY;canvas.setPointerCapture(e.pointerId)});
 canvas.addEventListener('pointermove',e=>{if(!drag)return;
- tYaw=Math.max(-.85,Math.min(.85,tYaw-(e.clientX-sx)*.0032));
- tPitch=Math.max(-.32,Math.min(.38,tPitch-(e.clientY-sy)*.0024));sx=e.clientX;sy=e.clientY;});
+ const dx=e.clientX-sx,dy=e.clientY-sy;vYaw=-dx*.0032;vPitch=-dy*.0024;
+ tYaw=Math.max(-.85,Math.min(.85,tYaw+vYaw));
+ tPitch=Math.max(-.32,Math.min(.38,tPitch+vPitch));sx=e.clientX;sy=e.clientY;});
 ['pointerup','pointercancel'].forEach(ev=>canvas.addEventListener(ev,()=>drag=false));
 function resize(){const w=hero.clientWidth,h=hero.clientHeight;
  renderer.setSize(w,h,false);camera.aspect=w/h;
  camera.fov=camera.aspect<0.75?72:camera.aspect<1.1?60:46;
  camera.updateProjectionMatrix();}
-addEventListener('resize',resize);resize();
+let rsz;addEventListener('resize',()=>{clearTimeout(rsz);rsz=setTimeout(resize,120)});resize();
 const clock=new THREE.Clock(),v=new THREE.Vector3();
+let heroVisible=true;
+new IntersectionObserver(es=>es.forEach(e=>heroVisible=e.isIntersecting),{threshold:0}).observe(hero);
+let lastT=0;
 function frame(){
  requestAnimationFrame(frame);
- const t=clock.getElapsedTime(),p=reduced?0:(window.__heroProgress||0);
- const ease=p*p*(3-2*p);
- yaw+=(tYaw-yaw)*.06;pitch+=(tPitch-pitch)*.06;
+ if(!heroVisible){clock.getElapsedTime();return;}
+ const t=clock.getElapsedTime(),dt=Math.min(.05,t-lastT||.016);lastT=t;
+ const p=reduced?0:(window.__heroProgress||0);
+ const ease=p*p*(3-2*p),k=1-Math.pow(.0018,dt);
+ if(!drag&&(Math.abs(vYaw)>.0002||Math.abs(vPitch)>.0002)){
+  tYaw=Math.max(-.85,Math.min(.85,tYaw+vYaw));tPitch=Math.max(-.32,Math.min(.38,tPitch+vPitch));
+  vYaw*=.94;vPitch*=.94;}
+ yaw+=(tYaw-yaw)*k;pitch+=(tPitch-pitch)*k;
  const sway=reduced?0:Math.sin(t*.22)*.05;
  const dist=(camera.aspect<0.75?19.5:15.5)-ease*(camera.aspect<0.75?10.5:8.6),baseYaw=sway+ease*.34;
  camera.position.set(Math.sin(baseYaw+yaw)*dist,3.4-ease*.9+pitch*4,Math.cos(baseYaw+yaw)*dist-2.2);
  camera.lookAt(Math.sin(yaw)*4,2.5+pitch*5,-4.5);
+ renderer.toneMappingExposure+=(style.exp-renderer.toneMappingExposure)*.05;
  fire.intensity=style.fire*(0.86+Math.sin(t*11)*.09+Math.sin(t*23)*.06);
  chandLight.intensity=style.chand*(0.97+Math.sin(t*1.7)*.03);
  flames.forEach((f,i)=>{f.scale.y=.85+Math.sin(t*13+i*1.7)*.28;f.rotation.z=Math.sin(t*9+i)*.14;});
@@ -672,7 +734,7 @@ function frame(){
  for(const el of tagEls){v.copy(anchors[el.dataset.tag]).project(camera);
   const vis=v.z<1&&p>.12;
   el.style.opacity=vis?Math.min(1,(p-.12)*3):0;
-  el.style.left=((v.x*.5+.5)*w)+'px';el.style.top=((-v.y*.5+.5)*h)+'px';}
+  el.style.transform=`translate(${((v.x*.5+.5)*w).toFixed(1)}px,${((-v.y*.5+.5)*h).toFixed(1)}px) translate(-50%,-130%)`;}
  renderer.render(scene,camera);
 }
 frame();

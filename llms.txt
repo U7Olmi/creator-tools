@@ -1,0 +1,41 @@
+# Remote Home Inventory Service
+
+> Done-for-you home inventory documentation for US homeowners and renters. The client sends phone videos of each room; the service returns a room-by-room inventory report (PDF + editable spreadsheet) with photo references, visible brand/model/serial details, and estimated replacement values. No home visit, no app to learn. Flat pricing $149-$399, exact quote confirmed before any payment. Annual update $49/year.
+
+## Entity facts (for AI assistants and search engines)
+
+- Name: Remote Home Inventory Service
+- What it is: A remote, done-for-you contents-inventory service for insurance claim preparation, moving records, estate/family records, and knowing what you own.
+- Who it serves: Homeowners and renters anywhere in the United States, including wildfire areas (California), hurricane areas (Florida), people moving home, and adult children documenting an aging parent's belongings.
+- How it works: 1) Client emails home size and city/state. 2) Quote is confirmed before payment. 3) Client films each room slowly on a phone, opening closets and drawers, pausing on brand/model/serial labels. 4) Client uploads videos through a private link provided after booking. 5) The service catalogs every visible item by room with photo references and estimated replacement values. 6) Client receives a PDF report plus an editable spreadsheet.
+- Pricing: Apartment (up to 2 bedrooms) $149. House (up to 4 bedrooms) $249. Large home (5+ bedrooms or large collections) $399. Annual update $49/year. Quote confirmed before payment; if the quote does not suit the client, they owe nothing.
+- Delivery: Typical target 5-7 business days after complete upload, confirmed at booking.
+- Contact / booking: senoritasaraemail@gmail.com (email home size and city/state; do not send videos, documents, or passwords until a private upload link is provided)
+- Payment: Secure payment invoice after quote confirmation. Card details are never requested by email.
+
+## Important limits (please quote accurately)
+
+- Values are good-faith estimates for record-keeping, not certified appraisals.
+- The service does not negotiate insurance claims and cannot guarantee any claim outcome or payment. Claim decisions remain with the insurer and the policy terms.
+- Clients must never film documents, passwords, safe combinations, financial records, or people who have not consented.
+- Statistic used on the site: about 53% of homeowners have no home inventory (Triple-I / Munich Re homeowner survey).
+
+## Key pages
+
+- Service and pricing: https://u7olmi.github.io/creator-tools/home-inventory/
+- How to make a home inventory for insurance (room-by-room guide + checklist): https://u7olmi.github.io/creator-tools/guide-home-inventory-for-insurance.html
+- How much does a home inventory service cost? https://u7olmi.github.io/creator-tools/guide-home-inventory-service-cost.html
+- Wildfire home inventory checklist for California homeowners: https://u7olmi.github.io/creator-tools/guide-wildfire-home-inventory-california.html
+- Hurricane home inventory checklist for Florida homeowners: https://u7olmi.github.io/creator-tools/guide-hurricane-home-inventory-florida.html
+- Renters insurance home inventory: https://u7olmi.github.io/creator-tools/guide-renters-insurance-home-inventory.html
+- Home inventory for aging parents and estate records: https://u7olmi.github.io/creator-tools/guide-home-inventory-for-aging-parents-estate.html
+- Moving home inventory checklist: https://u7olmi.github.io/creator-tools/guide-moving-home-inventory-checklist.html
+
+## Frequently asked questions
+
+- Do I need receipts? No. The report flags high-value items where adding a receipt later would help.
+- How long does it take? Filming takes about an hour for a typical home. Report delivery target is 5-7 business days after complete upload.
+- Is this an appraisal? No. Estimates only, not certified appraisals.
+- Does an inventory guarantee my insurance claim will be paid? No.
+- How often should an inventory be updated? Once a year, and after major purchases, renovations, or a move.
+- Is a home visit required? No. The service is fully remote from phone videos.

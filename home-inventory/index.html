@@ -5,14 +5,17 @@
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <title>Remote Home Inventory Service — Done For You From Phone Videos | $149–$399</title>
 <meta name="description" content="No home visit. Send phone videos of each room and receive a room-by-room home inventory report with photo references and estimated replacement values — for insurance claim preparation, moving and estate records. Flat pricing $149–$399.">
-<link rel="canonical" href="https://u7olmi.github.io/creator-tools/home-inventory/">
 <meta name="robots" content="index,follow">
+<link rel="canonical" href="https://u7olmi.github.io/creator-tools/home-inventory/">
 <meta property="og:type" content="website">
 <meta property="og:title" content="If disaster hit tonight, could you list everything you own?">
 <meta property="og:description" content="Done-for-you home inventory from your phone videos. No home visit, no app to learn. PDF + spreadsheet report, flat $149–$399.">
 <meta property="og:url" content="https://u7olmi.github.io/creator-tools/home-inventory/">
 <meta name="twitter:card" content="summary">
-<meta name="theme-color" content="#040914">
+<meta name="theme-color" content="#0c0b09">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,500;0,600;1,400;1,500&family=Inter:wght@300;400;500;600&display=swap" rel="stylesheet">
 <script type="application/ld+json">
 {"@context":"https://schema.org","@graph":[
 {"@type":"Service","name":"Remote Home Inventory Service","serviceType":"Home inventory documentation","description":"Done-for-you room-by-room home inventory report built from client phone videos, with photo references and estimated replacement values.","areaServed":{"@type":"Country","name":"United States"},"provider":{"@type":"Organization","name":"Remote Home Inventory Service"},"offers":[
@@ -27,317 +30,288 @@
 ]}
 </script>
 <style>
-:root{
---bg:#040914;--bg2:#071224;--ink:#eaf2ff;--muted:#9db4d6;--faint:#6f87ab;
---cyan:#22d3ee;--blue:#3b82f6;--violet:#8b5cf6;--gold:#fbbf24;--gold2:#f59e0b;
---glass:rgba(148,197,255,.06);--glass2:rgba(148,197,255,.10);--line:rgba(148,197,255,.16);
---good:#34d399;--bad:#fb7185;--r:20px;
---shadow:0 24px 60px rgba(0,0,0,.5),0 4px 18px rgba(0,0,0,.35);
-}
-*{box-sizing:border-box}
-html{scroll-behavior:smooth}
-body{margin:0;font-family:"SF Pro Display",-apple-system,BlinkMacSystemFont,"Segoe UI",Inter,Roboto,Helvetica,Arial,sans-serif;color:var(--ink);line-height:1.65;background:var(--bg);overflow-x:hidden;-webkit-font-smoothing:antialiased}
-::selection{background:rgba(34,211,238,.35)}
-a{color:var(--cyan)}
-img{max-width:100%}
-.wrap{max-width:1180px;margin:auto;padding:0 22px;position:relative;z-index:2}
-
-/* ambient background */
-.aurora{position:fixed;inset:0;z-index:0;pointer-events:none;overflow:hidden;background:
- radial-gradient(1100px 620px at 85% -10%,rgba(59,130,246,.28),transparent 60%),
- radial-gradient(900px 560px at -10% 22%,rgba(139,92,246,.20),transparent 60%),
- radial-gradient(800px 520px at 55% 115%,rgba(34,211,238,.14),transparent 60%),
- linear-gradient(180deg,#040914,#050d1d 45%,#040914)}
-.aurora i{position:absolute;border-radius:50%;filter:blur(70px);opacity:.55;animation:drift 26s ease-in-out infinite alternate}
-.aurora i:nth-child(1){width:520px;height:520px;background:#1d4ed8;top:-180px;right:-120px}
-.aurora i:nth-child(2){width:420px;height:420px;background:#6d28d9;top:34%;left:-200px;animation-delay:-8s}
-.aurora i:nth-child(3){width:380px;height:380px;background:#0e7490;bottom:-160px;right:12%;animation-delay:-16s}
-@keyframes drift{from{transform:translate3d(0,0,0) scale(1)}to{transform:translate3d(-70px,60px,0) scale(1.15)}}
-.stars{position:fixed;inset:0;z-index:0;pointer-events:none;background-image:
- radial-gradient(1.5px 1.5px at 12% 18%,rgba(255,255,255,.8),transparent 60%),
- radial-gradient(1px 1px at 32% 8%,rgba(255,255,255,.55),transparent 60%),
- radial-gradient(1.5px 1.5px at 58% 14%,rgba(255,255,255,.7),transparent 60%),
- radial-gradient(1px 1px at 76% 26%,rgba(255,255,255,.5),transparent 60%),
- radial-gradient(1.5px 1.5px at 90% 10%,rgba(255,255,255,.75),transparent 60%),
- radial-gradient(1px 1px at 22% 44%,rgba(255,255,255,.4),transparent 60%),
- radial-gradient(1px 1px at 68% 52%,rgba(255,255,255,.4),transparent 60%),
- radial-gradient(1.5px 1.5px at 44% 66%,rgba(255,255,255,.45),transparent 60%)}
-
-/* top bar + nav */
-.topbar{position:relative;z-index:3;text-align:center;font-size:13.5px;letter-spacing:.02em;color:var(--muted);padding:9px 16px;background:rgba(4,9,20,.55);border-bottom:1px solid var(--line);backdrop-filter:blur(14px)}
-.topbar strong{color:#fff}
-nav{position:sticky;top:0;z-index:60;backdrop-filter:blur(18px) saturate(1.4);background:rgba(4,10,24,.62);border-bottom:1px solid var(--line)}
-.nav-in{display:flex;align-items:center;gap:26px;padding:14px 0}
-.logo{display:flex;align-items:center;gap:12px;text-decoration:none;color:#fff;font-weight:800;letter-spacing:-.01em;font-size:17px}
-.logo small{display:block;font-weight:500;color:var(--muted);font-size:11.5px;letter-spacing:.14em;text-transform:uppercase}
-.cube{width:38px;height:38px;flex:0 0 38px;position:relative;transform-style:preserve-3d;animation:cubespin 14s linear infinite}
-.cube i{position:absolute;inset:0;border:1.5px solid rgba(34,211,238,.85);background:linear-gradient(145deg,rgba(34,211,238,.28),rgba(139,92,246,.22));border-radius:8px}
-.cube i:nth-child(1){transform:translateZ(19px)}
-.cube i:nth-child(2){transform:rotateY(90deg) translateZ(19px)}
-.cube i:nth-child(3){transform:rotateX(90deg) translateZ(19px)}
-@keyframes cubespin{from{transform:rotateX(-18deg) rotateY(0)}to{transform:rotateX(-18deg) rotateY(360deg)}}
-.nav-links{display:flex;gap:24px;margin-left:auto}
-.nav-links a{color:var(--muted);text-decoration:none;font-size:15px;font-weight:600;transition:color .25s}
-.nav-links a:hover{color:#fff}
-.nav-cta{margin-left:6px}
-
-/* buttons */
-.btn{position:relative;display:inline-flex;align-items:center;gap:9px;overflow:hidden;background:linear-gradient(135deg,#fcd34d,var(--gold2));color:#201304;font-weight:800;padding:16px 30px;border-radius:16px;text-decoration:none;font-size:16.5px;box-shadow:0 14px 34px rgba(245,158,11,.35),inset 0 1px 0 rgba(255,255,255,.55);transition:transform .3s cubic-bezier(.2,.9,.3,1.4),box-shadow .3s}
-.btn:hover{transform:translateY(-3px) scale(1.02);box-shadow:0 22px 44px rgba(245,158,11,.45),inset 0 1px 0 rgba(255,255,255,.55)}
-.btn::after{content:"";position:absolute;top:0;left:-80%;width:55%;height:100%;background:linear-gradient(105deg,transparent,rgba(255,255,255,.65),transparent);transform:skewX(-20deg);transition:left .7s ease}
-.btn:hover::after{left:130%}
-.btn.ghost{background:var(--glass);color:#fff;border:1px solid var(--line);box-shadow:none;backdrop-filter:blur(10px)}
-.btn.ghost:hover{border-color:rgba(34,211,238,.6);box-shadow:0 16px 36px rgba(34,211,238,.18)}
-.btn.small{padding:11px 20px;font-size:14.5px;border-radius:13px}
-
-/* hero */
-.hero{position:relative;padding:84px 0 30px;perspective:1400px}
-.hero-grid{display:grid;grid-template-columns:1.05fr .95fr;gap:54px;align-items:center}
-.eyebrow{display:inline-flex;align-items:center;gap:9px;padding:8px 16px;border:1px solid rgba(34,211,238,.4);border-radius:999px;background:rgba(34,211,238,.08);color:#a5f3fc;font-size:13px;font-weight:700;letter-spacing:.12em;text-transform:uppercase}
-.eyebrow .dot{width:8px;height:8px;border-radius:50%;background:var(--cyan);box-shadow:0 0 0 0 rgba(34,211,238,.7);animation:pulse 2.2s infinite}
-@keyframes pulse{70%{box-shadow:0 0 0 10px rgba(34,211,238,0)}100%{box-shadow:0 0 0 0 rgba(34,211,238,0)}}
-.hero h1{font-size:clamp(38px,5.6vw,66px);line-height:1.05;letter-spacing:-.025em;margin:24px 0 20px;font-weight:850}
-.hero h1 .grad{background:linear-gradient(92deg,#fcd34d,#f59e0b 40%,#fb7185);-webkit-background-clip:text;background-clip:text;color:transparent}
-.hero h1 .grad2{background:linear-gradient(92deg,#67e8f9,#3b82f6 55%,#a78bfa);-webkit-background-clip:text;background-clip:text;color:transparent}
-.lead{font-size:clamp(17px,2.3vw,20.5px);color:var(--muted);max-width:600px;margin:0 0 32px}
-.lead strong{color:#dbeafe}
-.hero-btns{display:flex;flex-wrap:wrap;gap:14px}
-.hero-note{margin-top:20px;color:var(--faint);font-size:14.5px;display:flex;flex-wrap:wrap;gap:8px 20px}
-.hero-note span::before{content:"✓ ";color:var(--good);font-weight:800}
-
-/* 3D report mockup */
-.stage{position:relative;transform-style:preserve-3d;padding:26px 6px 40px}
-.halo{position:absolute;inset:6% -4% auto;height:78%;border-radius:50%;background:radial-gradient(closest-side,rgba(59,130,246,.4),transparent);filter:blur(38px)}
-.report{position:relative;transform-style:preserve-3d;transform:rotateY(-13deg) rotateX(6deg);transition:transform .25s ease-out;background:linear-gradient(160deg,rgba(20,38,70,.92),rgba(8,18,38,.94));border:1px solid rgba(148,197,255,.35);border-radius:24px;padding:26px;box-shadow:var(--shadow),inset 0 1px 0 rgba(255,255,255,.14)}
-.report::before{content:"";position:absolute;inset:0;border-radius:24px;background:linear-gradient(115deg,rgba(255,255,255,.13),transparent 42%);pointer-events:none}
-.report-head{display:flex;justify-content:space-between;align-items:center;margin-bottom:18px}
-.report-head b{font-size:16px;letter-spacing:.01em}
-.report-head small{display:block;color:var(--faint);font-size:12px;letter-spacing:.12em;text-transform:uppercase}
-.live-pill{font-size:11.5px;font-weight:800;letter-spacing:.1em;color:#06281e;background:linear-gradient(135deg,#6ee7b7,#34d399);padding:5px 12px;border-radius:999px}
-.rrow{display:grid;grid-template-columns:1fr auto;gap:6px 16px;padding:12px 14px;border:1px solid var(--line);border-radius:14px;margin-bottom:10px;background:rgba(255,255,255,.03);transform:translateZ(34px)}
-.rrow b{font-size:15px}.rrow small{color:var(--faint);font-size:12.5px;display:block}
-.rrow .val{font-weight:800;color:#fcd34d;font-size:16px;align-self:center}
-.report-total{display:flex;justify-content:space-between;align-items:center;margin-top:16px;padding:16px;border-radius:16px;background:linear-gradient(135deg,rgba(34,211,238,.16),rgba(139,92,246,.16));border:1px solid rgba(34,211,238,.35);transform:translateZ(48px)}
-.report-total small{color:var(--muted);display:block;font-size:12px;letter-spacing:.1em;text-transform:uppercase}
-.report-total b{font-size:28px;letter-spacing:-.02em}
-.chip{position:absolute;z-index:3;display:flex;align-items:center;gap:9px;padding:12px 17px;border-radius:16px;background:rgba(10,22,44,.86);border:1px solid var(--line);backdrop-filter:blur(12px);box-shadow:var(--shadow);font-size:14px;font-weight:700;animation:floaty 6s ease-in-out infinite}
-.chip small{display:block;color:var(--faint);font-weight:500;font-size:12px}
-.chip .ic{font-size:20px}
-.chip.c1{top:-6px;left:-14px}
-.chip.c2{bottom:16px;right:-12px;animation-delay:-2s}
-.chip.c3{bottom:-14px;left:8%;animation-delay:-4s}
-@keyframes floaty{0%,100%{transform:translateY(0)}50%{transform:translateY(-13px)}}
-.floor{position:absolute;left:-6%;right:-6%;bottom:-8px;height:150px;background:linear-gradient(rgba(34,211,238,.35) 1px,transparent 1px),linear-gradient(90deg,rgba(34,211,238,.35) 1px,transparent 1px);background-size:44px 44px;transform:rotateX(68deg);transform-origin:bottom;mask-image:linear-gradient(to top,rgba(0,0,0,.85),transparent);-webkit-mask-image:linear-gradient(to top,rgba(0,0,0,.85),transparent);opacity:.5;pointer-events:none}
-
-/* stats */
-.stats{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:18px;margin:64px auto 8px}
-.stat{background:var(--glass);border:1px solid var(--line);border-radius:var(--r);padding:26px;backdrop-filter:blur(14px);transition:transform .4s cubic-bezier(.2,.9,.3,1.3),border-color .4s,background .4s}
-.stat:hover{transform:translateY(-7px);border-color:rgba(34,211,238,.55);background:var(--glass2)}
-.stat b{font-size:38px;letter-spacing:-.03em;display:block;line-height:1.05;background:linear-gradient(92deg,#fff,#93c5fd);-webkit-background-clip:text;background-clip:text;color:transparent}
-.stat span{color:var(--muted);font-size:14.5px}
-
-/* sections */
-section{padding:86px 0 10px;position:relative;z-index:1}
-.kicker{color:var(--cyan);font-weight:800;letter-spacing:.16em;text-transform:uppercase;font-size:12.5px;margin:0 0 12px}
-h2{font-size:clamp(29px,4vw,44px);letter-spacing:-.025em;line-height:1.12;margin:0 0 14px;font-weight:850}
-h2 .grad{background:linear-gradient(92deg,#67e8f9,#a78bfa);-webkit-background-clip:text;background-clip:text;color:transparent}
-.sub{color:var(--muted);max-width:760px;margin:0 0 38px;font-size:17.5px}
-.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(248px,1fr));gap:18px}
-.card{position:relative;overflow:hidden;background:var(--glass);border:1px solid var(--line);border-radius:var(--r);padding:28px;backdrop-filter:blur(14px);transform-style:preserve-3d;transition:border-color .35s,background .35s;will-change:transform}
-.card::before{content:"";position:absolute;inset:0;background:radial-gradient(420px circle at var(--mx,50%) var(--my,50%),rgba(34,211,238,.14),transparent 45%);opacity:0;transition:opacity .35s;pointer-events:none}
-.card:hover{border-color:rgba(34,211,238,.5);background:var(--glass2)}
-.card:hover::before{opacity:1}
-.card h3{margin:0 0 9px;font-size:19.5px;letter-spacing:-.01em}
-.card p{margin:0;color:var(--muted);font-size:15.5px}
-.card .ghost{position:absolute;top:6px;right:16px;font-size:74px;font-weight:900;color:rgba(148,197,255,.09);line-height:1;pointer-events:none}
-.stepnum{width:46px;height:46px;border-radius:15px;background:linear-gradient(145deg,var(--cyan),var(--blue) 60%,var(--violet));color:#fff;font-weight:850;display:flex;align-items:center;justify-content:center;font-size:19px;margin-bottom:18px;box-shadow:0 12px 26px rgba(59,130,246,.45),inset 0 1px 0 rgba(255,255,255,.5);transform:translateZ(30px)}
-.ic-badge{width:52px;height:52px;border-radius:16px;display:flex;align-items:center;justify-content:center;font-size:25px;margin-bottom:16px;background:linear-gradient(145deg,rgba(34,211,238,.22),rgba(139,92,246,.22));border:1px solid var(--line)}
-
-/* reveal on scroll */
-.reveal{opacity:0;transform:translateY(38px) scale(.985);transition:opacity .9s cubic-bezier(.2,.7,.2,1),transform .9s cubic-bezier(.2,.7,.2,1)}
+:root{--ivory:#f6f1e7;--ink:#14120e;--black:#0c0b09;--gold:#a98a5b;--gold2:#c9ab77;--muted:#6f695c;--line:rgba(20,18,14,.16);--line-l:rgba(246,241,231,.18);--serif:"Cormorant Garamond",Didot,"Playfair Display",Georgia,serif;--sans:Inter,-apple-system,"Segoe UI",Helvetica,Arial,sans-serif}
+*{box-sizing:border-box;margin:0;padding:0}html{scroll-behavior:smooth}
+body{font-family:var(--sans);background:var(--ivory);color:var(--ink);font-weight:300;line-height:1.75;-webkit-font-smoothing:antialiased;overflow-x:hidden}
+::selection{background:var(--gold);color:#fff}a{color:inherit;text-decoration:none}
+.wrap{max-width:1240px;margin:0 auto;padding:0 6vw}
+.eyebrow{font-size:11px;letter-spacing:.42em;text-transform:uppercase;color:var(--gold);font-weight:500}
+.eyebrow::before{content:"";display:inline-block;width:44px;height:1px;background:var(--gold);vertical-align:middle;margin-right:16px}
+h1,h2,h3{font-family:var(--serif);font-weight:500;line-height:1.08}
+h2{font-size:clamp(40px,5.4vw,68px);margin:22px 0 20px}
+h2 em,h1 em{font-style:italic;color:var(--gold);font-weight:400}
+.lede{font-size:17px;color:var(--muted);max-width:560px}
+section{padding:130px 0}
+.reveal{opacity:0;transform:translateY(34px);transition:opacity 1s ease,transform 1s cubic-bezier(.2,.7,.2,1)}
 .reveal.in{opacity:1;transform:none}
-.reveal.d1{transition-delay:.08s}.reveal.d2{transition-delay:.16s}.reveal.d3{transition-delay:.24s}
-
-/* tables */
-.table-shell{border:1px solid var(--line);border-radius:24px;overflow:hidden;background:rgba(8,18,38,.72);backdrop-filter:blur(16px);box-shadow:var(--shadow)}
-.table-scroll{overflow-x:auto}
-table{width:100%;border-collapse:collapse;font-size:15.5px;min-width:560px}
-th,td{padding:15px 18px;text-align:left;border-bottom:1px solid rgba(148,197,255,.1)}
-thead th{background:linear-gradient(92deg,rgba(34,211,238,.18),rgba(139,92,246,.18));color:#fff;font-size:13px;letter-spacing:.1em;text-transform:uppercase}
-tbody tr{transition:background .25s}
-tbody tr:hover{background:rgba(34,211,238,.07)}
-tr:last-child td{border-bottom:none}
-td.num,th.num{text-align:right;white-space:nowrap;font-variant-numeric:tabular-nums}
-td .room{color:var(--faint);font-size:13px;display:block}
-.total-row td{background:linear-gradient(92deg,rgba(251,191,36,.14),rgba(251,113,133,.1));font-weight:800}
-.demo-note{color:var(--faint);font-size:14px;margin-top:14px}
-.compare td:first-child{font-weight:700;color:#dbeafe}
-.yes{color:var(--good);font-weight:750}.no{color:var(--bad)}
+@media(prefers-reduced-motion:reduce){.reveal{opacity:1;transform:none;transition:none}html{scroll-behavior:auto}}
+header{position:fixed;inset:0 0 auto;z-index:50;mix-blend-mode:difference;color:#f6f1e7}
+.nav{display:flex;justify-content:space-between;align-items:center;padding:26px 6vw;max-width:1440px;margin:auto}
+.logo{font-family:var(--serif);font-size:24px;letter-spacing:.14em;text-transform:uppercase}
+.logo small{display:block;font-family:var(--sans);font-size:9px;letter-spacing:.5em;color:var(--gold2);margin-top:2px}
+nav.links{display:flex;gap:42px;font-size:11px;letter-spacing:.3em;text-transform:uppercase}
+nav.links a{opacity:.85;transition:.3s}nav.links a:hover{opacity:1;color:var(--gold2)}
+@media(max-width:820px){nav.links a:not(.cta-link){display:none}}
+.hero{background:radial-gradient(1100px 600px at 82% 18%,rgba(169,138,91,.20),transparent 60%),radial-gradient(800px 500px at 8% 90%,rgba(169,138,91,.10),transparent 60%),var(--black);color:var(--ivory);padding:190px 0 120px;position:relative}
+.hero::after{content:"";position:absolute;inset:auto 6vw 0;height:1px;background:linear-gradient(90deg,transparent,var(--gold),transparent);opacity:.5}
+.hero-grid{display:grid;grid-template-columns:1.15fr .85fr;gap:7vw;align-items:center}
+@media(max-width:960px){.hero-grid{grid-template-columns:1fr}}
+.hero h1{font-size:clamp(52px,7.2vw,96px);margin:28px 0 30px}
+.hero p{color:rgba(246,241,231,.68);font-size:18px;max-width:520px}
+.btn{display:inline-block;padding:18px 42px;font-size:11px;letter-spacing:.32em;text-transform:uppercase;font-weight:500;transition:.45s;border:1px solid var(--gold)}
+.btn-gold{background:var(--gold);color:#0c0b09}.btn-gold:hover{background:transparent;color:var(--gold2)}
+.btn-ghost{color:var(--ivory);border-color:var(--line-l);margin-left:14px}.btn-ghost:hover{border-color:var(--gold);color:var(--gold2)}
+.btn-dark{background:var(--ink);color:var(--ivory);border-color:var(--ink)}.btn-dark:hover{background:transparent;color:var(--ink)}
+.hero-cta{margin-top:48px}
+.hero-notes{display:flex;margin-top:64px;border-top:1px solid var(--line-l)}
+.hero-notes div{padding:20px 28px 0 0;margin-right:28px;font-size:11px;letter-spacing:.24em;text-transform:uppercase;color:rgba(246,241,231,.55)}
+.hero-notes b{display:block;font-family:var(--serif);font-size:26px;letter-spacing:0;text-transform:none;color:var(--ivory);font-weight:500}
+.stage{perspective:1400px}
+.report{background:linear-gradient(160deg,#fbf7ee,#efe6d4);color:var(--ink);padding:44px 42px 36px;transform-style:preserve-3d;transition:transform .25s ease-out;box-shadow:0 60px 120px rgba(0,0,0,.55),0 0 0 1px rgba(169,138,91,.45);position:relative}
+.report::before{content:"";position:absolute;inset:12px;border:1px solid rgba(169,138,91,.4);pointer-events:none}
+.r-head{display:flex;justify-content:space-between;align-items:baseline;border-bottom:1px solid var(--line);padding-bottom:18px;margin-bottom:8px}
+.r-head span{font-size:10px;letter-spacing:.36em;text-transform:uppercase;color:var(--gold)}
+.report h3{font-size:32px}
+.r-row{display:flex;justify-content:space-between;gap:20px;padding:16px 0;border-bottom:1px solid rgba(20,18,14,.09);transform:translateZ(28px)}
+.r-row b{font-weight:500;font-size:15px}.r-row small{display:block;color:var(--muted);font-size:12px;letter-spacing:.08em}
+.r-row .val{font-family:var(--serif);font-size:22px;white-space:nowrap}
+.r-total{display:flex;justify-content:space-between;align-items:baseline;padding-top:22px}
+.r-total span{font-size:10px;letter-spacing:.36em;text-transform:uppercase;color:var(--muted)}
+.r-total b{font-family:var(--serif);font-size:40px;font-weight:500;color:var(--gold)}
+.chip{position:absolute;background:rgba(12,11,9,.88);border:1px solid rgba(169,138,91,.6);color:var(--ivory);padding:14px 20px;font-size:10px;letter-spacing:.28em;text-transform:uppercase;transform:translateZ(60px)}
+.chip b{display:block;font-family:var(--serif);font-size:20px;letter-spacing:0;text-transform:none;color:var(--gold2);font-weight:500}
+.chip.c1{top:-26px;left:-30px}.chip.c2{bottom:-26px;right:-22px}
+@media(max-width:960px){.chip.c1{left:0}.chip.c2{right:0}}
+.stats{display:grid;grid-template-columns:repeat(4,1fr);border-top:1px solid var(--line);border-bottom:1px solid var(--line)}
+.stats div{padding:52px 34px;border-left:1px solid var(--line)}.stats div:first-child{border-left:0}
+.stats b{font-family:var(--serif);font-size:clamp(38px,4vw,56px);font-weight:500;display:block;line-height:1}
+.stats b i{font-style:italic;color:var(--gold)}
+.stats span{font-size:13px;color:var(--muted);display:block;margin-top:14px;line-height:1.6}
+@media(max-width:900px){.stats{grid-template-columns:1fr 1fr}.stats div{border-top:1px solid var(--line)}}
+.split{display:grid;grid-template-columns:1.2fr .8fr;gap:6vw;align-items:end;margin-bottom:80px}
+@media(max-width:900px){.split{grid-template-columns:1fr}}
+.steps{display:grid;grid-template-columns:repeat(4,1fr);border-top:1px solid var(--line)}
+.step{padding:48px 34px 10px 0;margin-right:34px;border-right:1px solid var(--line)}
+.step:last-child{border-right:0;margin-right:0}
+.step .no{font-family:var(--serif);font-style:italic;font-size:54px;color:transparent;-webkit-text-stroke:1px var(--gold);line-height:1}
+.step h3{font-size:30px;margin:26px 0 14px}.step p{font-size:14.5px;color:var(--muted)}
+@media(max-width:960px){.steps{grid-template-columns:1fr 1fr}.step{border-right:0}}
+@media(max-width:560px){.steps{grid-template-columns:1fr}}
+.dark{background:var(--black);color:var(--ivory)}.dark .lede{color:rgba(246,241,231,.6)}
+.demo{display:grid;grid-template-columns:1.1fr .9fr;gap:6vw}
+@media(max-width:960px){.demo{grid-template-columns:1fr}}
+.tabs{display:flex;gap:34px;border-bottom:1px solid var(--line-l);flex-wrap:wrap}
+.tabs button{background:none;border:0;color:rgba(246,241,231,.55);font-family:var(--sans);font-size:11px;letter-spacing:.3em;text-transform:uppercase;padding:16px 2px;cursor:pointer;position:relative;transition:.3s}
+.tabs button.on{color:var(--ivory)}
+.tabs button.on::after{content:"";position:absolute;left:0;right:0;bottom:-1px;height:1px;background:var(--gold)}
+.room{position:relative;margin-top:38px;border:1px solid var(--line-l);padding:34px;min-height:340px;overflow:hidden;background:radial-gradient(600px 300px at 50% 0,rgba(169,138,91,.12),transparent)}
+.scanline{position:absolute;left:0;right:0;top:0;height:1px;background:linear-gradient(90deg,transparent,var(--gold2),transparent);box-shadow:0 0 24px 4px rgba(201,171,119,.45);opacity:0}
+.room.scanning .scanline{opacity:1;animation:scan 2.6s ease-in-out}
+@keyframes scan{0%{top:4%}50%{top:94%}100%{top:4%}}
+.obj{display:flex;justify-content:space-between;align-items:baseline;width:100%;text-align:left;background:none;border:0;border-bottom:1px solid rgba(246,241,231,.09);color:rgba(246,241,231,.45);padding:19px 4px;cursor:pointer;font-family:var(--sans);transition:.5s}
+.obj .nm{font-family:var(--serif);font-size:25px}
+.obj small{display:block;font-size:11px;letter-spacing:.22em;text-transform:uppercase;margin-top:2px}
+.obj .vl{font-family:var(--serif);font-size:21px;opacity:0;transition:.5s}
+.obj.done{color:var(--ivory)}.obj.done .vl{opacity:1;color:var(--gold2)}
+.obj.done .nm::after{content:"  ✓";color:var(--gold);font-size:16px}
+.demo-side h3{font-size:34px;margin-bottom:10px}.demo-side p{color:rgba(246,241,231,.6);font-size:15px}
+.log{margin-top:30px;border-top:1px solid var(--line-l);min-height:150px}
+.log div{display:flex;justify-content:space-between;padding:13px 0;border-bottom:1px solid rgba(246,241,231,.08);font-size:14px;animation:fade .6s ease}
+.log b{font-family:var(--serif);font-size:19px;color:var(--gold2);font-weight:500}
+@keyframes fade{from{opacity:0;transform:translateY(8px)}}
+.demo-total{display:flex;justify-content:space-between;align-items:baseline;margin:28px 0 34px}
+.demo-total span{font-size:10px;letter-spacing:.36em;text-transform:uppercase;color:rgba(246,241,231,.55)}
+.demo-total b{font-family:var(--serif);font-size:52px;font-weight:500;color:var(--gold2)}
+.btn-line{background:none;border:1px solid var(--line-l);color:var(--ivory);padding:16px 34px;font-size:11px;letter-spacing:.3em;text-transform:uppercase;cursor:pointer;transition:.35s;font-family:var(--sans)}
+.btn-line:hover{border-color:var(--gold);color:var(--gold2)}
+.fine{font-size:12.5px;color:rgba(246,241,231,.45);margin-top:26px}
+table{width:100%;border-collapse:collapse;font-size:15px}
+th{font-size:10px;letter-spacing:.34em;text-transform:uppercase;color:var(--gold);font-weight:500;text-align:left;padding:18px 16px;border-bottom:1px solid var(--ink)}
+td{padding:20px 16px;border-bottom:1px solid var(--line);color:#3d392f}
+td:first-child{font-family:var(--serif);font-size:21px;color:var(--ink)}
+td.num,th.num{text-align:right;font-family:var(--serif);font-size:20px}
+tr.total td{border-bottom:0;border-top:1px solid var(--ink);font-family:var(--serif);font-size:24px;color:var(--ink)}
+tr.total td.num{color:var(--gold);font-size:30px}
+.tbl-note{color:var(--muted);margin-top:20px;font-style:italic;font-family:var(--serif);font-size:17px}
+@media(max-width:640px){td:nth-child(3),th:nth-child(3){display:none}}
+.cmp td:first-child{font-family:var(--sans);font-size:14px;letter-spacing:.06em}
+.cmp td.us{color:var(--ink);font-weight:500;background:rgba(169,138,91,.08)}.cmp th.us{color:var(--ink)}
+.feats{display:grid;grid-template-columns:repeat(3,1fr);border-top:1px solid var(--line);border-left:1px solid var(--line)}
+.feat{padding:52px 42px;border-right:1px solid var(--line);border-bottom:1px solid var(--line);transition:.5s}
+.feat:hover{background:#fbf7ee}
+.feat .rn{font-family:var(--serif);font-style:italic;color:var(--gold);font-size:20px}
+.feat h3{font-size:29px;margin:18px 0 14px}.feat p{font-size:14.5px;color:var(--muted)}
+@media(max-width:960px){.feats{grid-template-columns:1fr 1fr}}
+@media(max-width:600px){.feats{grid-template-columns:1fr}}
+.who{display:grid;grid-template-columns:repeat(4,1fr);gap:44px}
+.who div{border-top:1px solid var(--gold);padding-top:30px}
+.who h3{font-size:28px;margin-bottom:12px}.who p{font-size:14.5px;color:var(--muted)}
+@media(max-width:960px){.who{grid-template-columns:1fr 1fr}}
+@media(max-width:560px){.who{grid-template-columns:1fr}}
+.prices{display:grid;grid-template-columns:repeat(3,1fr);border:1px solid var(--line);background:#fbf7ee}
+.plan{padding:64px 48px;border-left:1px solid var(--line);transition:.5s}
+.plan:first-child{border-left:0}.plan:hover{transform:translateY(-8px)}
+.plan .tag{font-size:10px;letter-spacing:.4em;text-transform:uppercase;color:var(--gold)}
+.plan h3{font-size:36px;margin:16px 0 6px}.plan .sub{font-size:13px;color:var(--muted)}
+.plan .price{font-family:var(--serif);font-size:76px;line-height:1;margin:38px 0 8px;font-weight:500}
+.plan .price sup{font-size:30px;color:var(--gold)}
+.plan ul{list-style:none;margin:34px 0 44px;border-top:1px solid var(--line)}
+.plan li{padding:14px 0;border-bottom:1px solid rgba(20,18,14,.08);font-size:14.5px;color:#454136}
+.plan li::before{content:"—  ";color:var(--gold)}
+.plan.featured{background:var(--black);color:var(--ivory)}
+.plan.featured .sub,.plan.featured li{color:rgba(246,241,231,.65)}
+.plan.featured ul{border-top-color:var(--line-l)}.plan.featured li{border-bottom-color:rgba(246,241,231,.1)}
+.plan .btn{width:100%;text-align:center}
+@media(max-width:960px){.prices{grid-template-columns:1fr}.plan{border-left:0;border-top:1px solid var(--line)}}
+.annual{text-align:center;margin-top:44px;font-family:var(--serif);font-size:23px;font-style:italic;color:#454136}
+.annual b{color:var(--gold);font-weight:600}
+.trust{display:grid;grid-template-columns:repeat(3,1fr);gap:56px}
+.trust div{border-top:1px solid var(--line);padding-top:34px}
+.trust h3{font-size:29px;margin-bottom:14px}.trust p{font-size:14.5px;color:var(--muted)}
+@media(max-width:900px){.trust{grid-template-columns:1fr}}
+details{border-bottom:1px solid var(--line)}details:first-of-type{border-top:1px solid var(--line)}
+summary{cursor:pointer;list-style:none;padding:30px 44px 30px 0;font-family:var(--serif);font-size:27px;position:relative}
+summary::-webkit-details-marker{display:none}
+summary::after{content:"+";position:absolute;right:6px;top:24px;color:var(--gold);font-size:30px;transition:.4s}
+details[open] summary::after{transform:rotate(45deg)}
+details p{padding:0 60px 34px 0;color:var(--muted);font-size:15.5px;max-width:760px}
+.final{background:radial-gradient(900px 500px at 50% 120%,rgba(169,138,91,.25),transparent 65%),var(--black);color:var(--ivory);text-align:center;padding:170px 0}
+.final h2{font-size:clamp(48px,7vw,92px)}
+.final p{color:rgba(246,241,231,.65);max-width:600px;margin:0 auto 52px;font-size:17px}
+.final .eyebrow::before{display:none}
+footer{background:var(--black);color:rgba(246,241,231,.5);border-top:1px solid var(--line-l);padding:54px 0 110px;font-size:13px}
+.foot{display:flex;justify-content:space-between;gap:40px;flex-wrap:wrap}footer a{color:var(--gold2)}
+.sticky-cta{display:none}
+@media(max-width:760px){section{padding:84px 0}.hero{padding:150px 0 90px}.btn-ghost{margin:14px 0 0}
+.sticky-cta{display:block;position:fixed;left:16px;right:16px;bottom:16px;z-index:60;background:var(--gold);color:#0c0b09;text-align:center;padding:17px;font-size:11px;letter-spacing:.3em;text-transform:uppercase;font-weight:600;box-shadow:0 18px 40px rgba(0,0,0,.35)}}
 </style>
 </head>
-<body>
-<div class="aurora" aria-hidden="true"><i></i><i></i><i></i></div>
-<div class="stars" aria-hidden="true"></div>
-
-<div class="topbar">Flat pricing <strong>$149–$399</strong> &nbsp;·&nbsp; No home visit &nbsp;·&nbsp; Quote confirmed <strong>before</strong> any payment</div>
-
-<nav><div class="wrap nav-in">
-<a class="logo" href="#top" aria-label="Remote Home Inventory Service — home"><span class="cube" aria-hidden="true"><i></i><i></i><i></i></span><span>Home Inventory<small>Remote · Done for you</small></span></a>
-<div class="nav-links">
-<a href="#how">How it works</a><a href="#scan">Live demo</a><a href="#pricing">Pricing</a><a href="#faq">FAQ</a>
-</div>
-<a class="btn small nav-cta" href="#book">Get my quote</a>
-</div></nav>
-
-<header class="hero" id="top"><div class="wrap hero-grid">
+<body id="top">
+<header><div class="nav">
+<a class="logo" href="#top">Home Inventory<small>Remote · Done for you</small></a>
+<nav class="links"><a href="#how">How it works</a><a href="#scan">Live demo</a><a href="#pricing">Pricing</a><a href="#faq">FAQ</a><a class="cta-link" href="#book" style="color:var(--gold2)">Get my quote</a></nav>
+</div></header>
+<div class="hero"><div class="wrap"><div class="hero-grid">
 <div>
-<span class="eyebrow"><span class="dot"></span> Anywhere in the US · No home visit</span>
-<h1>If disaster hit tonight, could you list <span class="grad">everything you own?</span></h1>
-<p class="lead">Most homeowners can't — and after a loss, memory is all an insurer hears. <strong>Send simple phone videos of each room.</strong> We turn them into a clear, room-by-room inventory report you keep safely outside your home.</p>
-<div class="hero-btns">
-<a class="btn" href="#book">Get my confirmed quote →</a>
-<a class="btn ghost" href="#scan">▶ Try the room-scan demo</a>
+<div class="eyebrow">Anywhere in the US · No home visit</div>
+<h1>If disaster hit tonight, could you list <em>everything you own?</em></h1>
+<p>Most homeowners can't — and after a loss, memory is all an insurer hears. Send simple phone videos of each room. We turn them into a clear, room-by-room inventory report you keep safely outside your home.</p>
+<div class="hero-cta"><a class="btn btn-gold" href="#book">Get my confirmed quote</a><a class="btn btn-ghost" href="#scan">Try the room-scan demo</a></div>
+<div class="hero-notes"><div><b>No stranger</b>in your home</div><div><b>No app</b>to learn</div><div><b>Quote first</b>before payment</div></div>
 </div>
-<div class="hero-note"><span>No stranger in your home</span><span>No app to learn</span><span>Quote before payment</span></div>
-</div>
-
-<div class="stage" id="stage" aria-hidden="true">
-<div class="halo"></div>
-<div class="chip c1"><span class="ic">📱</span><span>Your phone video<small>Slow walk, room by room</small></span></div>
-<div class="report" id="reportCard">
-<div class="report-head"><div><small>Sample report · Fictional demo</small><b>Room-by-room inventory</b></div><span class="live-pill">PDF + XLSX</span></div>
-<div class="rrow"><div><b>65″ 4K TV</b><small>Living room · Samsung QLED</small></div><span class="val">$899</span></div>
-<div class="rrow"><div><b>Espresso machine</b><small>Kitchen · Breville Barista</small></div><span class="val">$699</span></div>
-<div class="rrow"><div><b>Laptop</b><small>Home office · Apple MacBook Air</small></div><span class="val">$999</span></div>
-<div class="rrow"><div><b>Queen bed + mattress</b><small>Bedroom</small></div><span class="val">$1,450</span></div>
-<div class="report-total"><div><small>Demo excerpt total</small><b>$6,022</b></div><span>8 items shown →</span></div>
-</div>
-<div class="chip c2"><span class="ic">🛡️</span><span>Stored off-site<small>Safe even if home isn't</small></span></div>
-<div class="chip c3"><span class="ic">✨</span><span>Done for you<small>You film. We catalog.</small></span></div>
-<div class="floor"></div>
-</div>
-</div>
-
-<div class="wrap"><div class="stats">
-<div class="stat reveal"><b><span data-count="53">0</span>%</b><span>of US homeowners have no home inventory at all (Triple-I / Munich Re survey)</span></div>
-<div class="stat reveal d1"><b>$249–$1,500+</b><span>what local in-home inventory services typically charge</span></div>
-<div class="stat reveal d2"><b>5–7 days</b><span>typical delivery target after complete upload, confirmed at booking</span></div>
-<div class="stat reveal d3"><b><span data-count="2">0</span> files</b><span>you receive: a polished PDF report + an editable spreadsheet</span></div>
+<div class="stage"><div class="report" id="tilt">
+<div class="chip c1"><b>Your phone video</b>Slow walk, room by room</div>
+<div class="r-head"><div><span>Sample report · Fictional demo</span><h3>Room-by-room inventory</h3></div><span>PDF + XLSX</span></div>
+<div class="r-row"><div><b>65″ 4K TV</b><small>Living room · Samsung QLED</small></div><span class="val">$899</span></div>
+<div class="r-row"><div><b>Espresso machine</b><small>Kitchen · Breville Barista</small></div><span class="val">$699</span></div>
+<div class="r-row"><div><b>Laptop</b><small>Home office · Apple MacBook Air</small></div><span class="val">$999</span></div>
+<div class="r-row"><div><b>Queen bed + mattress</b><small>Bedroom</small></div><span class="val">$1,450</span></div>
+<div class="r-total"><span>Demo excerpt total · 8 items</span><b>$6,022</b></div>
+<div class="chip c2"><b>Stored off-site</b>Safe even if home isn't</div>
 </div></div>
-</header>
-
+</div></div></div>
+<section style="padding:90px 0"><div class="wrap"><div class="stats reveal">
+<div><b><span data-count="53">0</span><i>%</i></b><span>of US homeowners have no home inventory at all (Triple-I / Munich Re survey)</span></div>
+<div><b>$249<i>–</i>$1,500+</b><span>what local in-home inventory services typically charge</span></div>
+<div><b>5<i>–</i>7 <i>days</i></b><span>typical delivery target after complete upload, confirmed at booking</span></div>
+<div><b>2 <i>files</i></b><span>you receive: a polished PDF report + an editable spreadsheet</span></div>
+</div></div></section>
+<section class="dark" id="residence" style="padding:110px 0">
+<div class="wrap">
+<div class="split reveal" style="margin-bottom:30px">
+<div><div class="eyebrow">The residence · In three dimensions</div>
+<h2>Drag the room.<br><em>Every object, accounted for.</em></h2></div>
+<p class="lede">This is how we see your home: not a pile of belongings, but a composed interior — each piece placed, named and valued. Touch or drag to turn the room.</p>
+</div>
+<div class="room3d-wrap reveal" id="roomWrap" aria-label="Interactive 3D room. Drag to rotate.">
+<div class="room3d" id="room3d">
+<div class="wall back"></div><div class="wall left"></div><div class="wall right"></div>
+<div class="floor"></div><div class="ceiling"></div>
+<div class="art a1"></div><div class="art a2"></div>
+<div class="tv"></div>
+<div class="sofa"><i></i><i></i><i></i></div>
+<div class="table"></div><div class="lamp"><i></i></div>
+<div class="rug"></div><div class="shelf"><i></i><i></i><i></i></div>
+<div class="tag t1">65″ 4K TV · $899</div>
+<div class="tag t2">Sofa · $1,200</div>
+<div class="tag t3">Artwork · cataloged</div>
+</div>
+<div class="room-hint">Drag to rotate · Scroll to continue</div>
+</div>
+</div>
 <style>
-/* interactive room scan */
-.scan-shell{position:relative;border:1px solid rgba(34,211,238,.35);border-radius:28px;overflow:hidden;background:linear-gradient(165deg,rgba(10,24,50,.9),rgba(5,12,28,.94));box-shadow:var(--shadow),0 0 80px rgba(34,211,238,.12);backdrop-filter:blur(16px)}
-.scan-top{display:flex;flex-wrap:wrap;gap:14px;align-items:center;justify-content:space-between;padding:20px 24px;border-bottom:1px solid var(--line)}
-.scan-top b{font-size:17px}.scan-top small{display:block;color:var(--faint);font-size:12.5px;letter-spacing:.1em;text-transform:uppercase}
-.room-tabs{display:flex;flex-wrap:wrap;gap:9px}
-.room-tab{cursor:pointer;border:1px solid var(--line);background:rgba(255,255,255,.04);color:var(--muted);font:inherit;font-weight:700;font-size:14px;padding:10px 18px;border-radius:999px;transition:all .3s}
-.room-tab:hover{color:#fff;border-color:rgba(34,211,238,.6);transform:translateY(-2px)}
-.room-tab.active{color:#04121f;background:linear-gradient(135deg,#67e8f9,#38bdf8);border-color:transparent;box-shadow:0 10px 26px rgba(34,211,238,.4)}
-.scan-body{display:grid;grid-template-columns:1.25fr .75fr;min-height:430px}
-.room-view{position:relative;overflow:hidden;perspective:900px;background:
- radial-gradient(700px 380px at 50% 0%,rgba(59,130,246,.22),transparent 65%),
- linear-gradient(180deg,#0a1a36 0%,#071227 62%,#050d1f 100%)}
-.room-floor{position:absolute;left:-15%;right:-15%;bottom:-6%;height:46%;background:linear-gradient(rgba(34,211,238,.4) 1px,transparent 1px),linear-gradient(90deg,rgba(34,211,238,.4) 1px,transparent 1px);background-size:46px 46px;transform:rotateX(64deg);transform-origin:bottom;mask-image:linear-gradient(to top,#000 55%,transparent);-webkit-mask-image:linear-gradient(to top,#000 55%,transparent);opacity:.55}
-.room-glow{position:absolute;left:50%;top:44%;width:520px;height:520px;transform:translate(-50%,-50%);border-radius:50%;background:radial-gradient(closest-side,rgba(139,92,246,.28),transparent);filter:blur(30px)}
-.scan-beam{position:absolute;top:0;bottom:0;width:110px;left:-140px;background:linear-gradient(90deg,transparent,rgba(34,211,238,.16) 35%,rgba(103,232,249,.55) 50%,rgba(34,211,238,.16) 65%,transparent);filter:blur(1px);opacity:0;pointer-events:none;z-index:4}
-.scan-beam::after{content:"";position:absolute;top:0;bottom:0;left:50%;width:2px;background:#a5f3fc;box-shadow:0 0 22px 4px rgba(34,211,238,.85)}
-.scanning .scan-beam{opacity:1;animation:beam 2.6s cubic-bezier(.45,0,.3,1) forwards}
-@keyframes beam{to{left:calc(100% + 40px)}}
-.hud{position:absolute;z-index:5;font-size:12px;font-weight:800;letter-spacing:.14em;text-transform:uppercase;color:#a5f3fc;background:rgba(4,14,30,.66);border:1px solid rgba(34,211,238,.4);padding:7px 13px;border-radius:999px;backdrop-filter:blur(8px)}
-.hud.tl{top:16px;left:16px}.hud.tr{top:16px;right:16px;color:#fcd34d;border-color:rgba(251,191,36,.45)}
-.hotspot{position:absolute;z-index:3;transform:translate(-50%,-50%);cursor:pointer;border:none;background:none;font:inherit;color:#fff;text-align:center;padding:0;transition:transform .35s cubic-bezier(.2,.9,.3,1.5)}
-.hotspot:hover,.hotspot:focus-visible{transform:translate(-50%,-56%) scale(1.07)}
-.hotspot .obj{display:flex;align-items:center;justify-content:center;width:86px;height:86px;margin:auto;font-size:46px;border-radius:26px;background:linear-gradient(150deg,rgba(255,255,255,.14),rgba(255,255,255,.03));border:1px solid rgba(255,255,255,.22);box-shadow:0 22px 38px rgba(0,0,0,.45),inset 0 1px 0 rgba(255,255,255,.35);backdrop-filter:blur(6px);animation:bob 5.5s ease-in-out infinite}
-.hotspot:nth-child(odd) .obj{animation-delay:-2.4s}
-@keyframes bob{0%,100%{transform:translateY(0) rotate(-1deg)}50%{transform:translateY(-9px) rotate(1deg)}}
-.hotspot .tag{display:inline-block;margin-top:10px;font-size:12.5px;font-weight:750;padding:5px 12px;border-radius:999px;background:rgba(4,14,30,.78);border:1px solid var(--line);backdrop-filter:blur(8px);white-space:nowrap}
-.hotspot .tag b{color:#fcd34d}
-.hotspot .ring{position:absolute;left:50%;top:43px;width:86px;height:86px;transform:translate(-50%,-50%);border-radius:26px;border:2px solid rgba(34,211,238,.0);pointer-events:none}
-.hotspot.found .ring{border-color:rgba(52,211,153,.9);box-shadow:0 0 26px rgba(52,211,153,.55);animation:ringpop .6s ease}
-.hotspot.found .tag{border-color:rgba(52,211,153,.65)}
-.hotspot.found .tag::before{content:"✓ ";color:var(--good);font-weight:900}
-@keyframes ringpop{0%{transform:translate(-50%,-50%) scale(1.35);opacity:0}100%{transform:translate(-50%,-50%) scale(1);opacity:1}}
-.scan-side{border-left:1px solid var(--line);padding:24px;display:flex;flex-direction:column;background:rgba(255,255,255,.02)}
-.scan-side h3{margin:0 0 4px;font-size:19px}
-.scan-side .hint{color:var(--faint);font-size:13.5px;margin:0 0 18px}
-.found-list{list-style:none;margin:0;padding:0;flex:1}
-.found-list li{display:flex;justify-content:space-between;gap:14px;padding:12px 14px;border:1px solid var(--line);border-radius:14px;margin-bottom:9px;background:rgba(255,255,255,.03);font-size:14.5px;animation:slidein .55s cubic-bezier(.2,.9,.3,1.25)}
-.found-list li small{display:block;color:var(--faint);font-size:12px}
-.found-list li b{color:#fcd34d;white-space:nowrap}
-.found-empty{color:var(--faint);border:1px dashed var(--line);border-radius:14px;padding:20px;text-align:center;font-size:14px}
-@keyframes slidein{from{opacity:0;transform:translateX(34px) scale(.96)}to{opacity:1;transform:none}}
-.scan-total{display:flex;justify-content:space-between;align-items:center;margin-top:16px;padding:17px;border-radius:17px;background:linear-gradient(135deg,rgba(34,211,238,.18),rgba(139,92,246,.18));border:1px solid rgba(34,211,238,.4)}
-.scan-total small{display:block;color:var(--muted);font-size:11.5px;letter-spacing:.12em;text-transform:uppercase}
-.scan-total b{font-size:30px;letter-spacing:-.02em}
-.scan-actions{display:flex;gap:11px;margin-top:15px;flex-wrap:wrap}
-.scan-actions .btn{flex:1;justify-content:center;padding:14px 18px;font-size:15px}
-.progress{height:8px;border-radius:99px;background:rgba(255,255,255,.08);overflow:hidden;margin-top:16px}
-.progress i{display:block;height:100%;width:0;border-radius:99px;background:linear-gradient(90deg,var(--cyan),var(--violet),var(--gold));transition:width .7s cubic-bezier(.2,.8,.2,1)}
-.progress-label{display:flex;justify-content:space-between;color:var(--faint);font-size:12.5px;margin-top:8px}
-@media(max-width:900px){.scan-body{grid-template-columns:1fr}.scan-side{border-left:none;border-top:1px solid var(--line)}.room-view{min-height:380px}}
+.room3d-wrap{position:relative;height:560px;perspective:1200px;overflow:hidden;border:1px solid var(--line-l);background:radial-gradient(800px 420px at 50% 30%,rgba(169,138,91,.16),transparent 65%),#080706;cursor:grab;touch-action:pan-y}
+.room3d-wrap:active{cursor:grabbing}
+.room3d{position:absolute;left:50%;top:52%;width:640px;height:400px;margin:-200px 0 0 -320px;transform-style:preserve-3d;transform:rotateX(-8deg) rotateY(-18deg)}
+.room3d>*{position:absolute;transform-style:preserve-3d}
+.wall.back{inset:0;background:linear-gradient(180deg,#221d16,#17130e);transform:translateZ(-260px);border:1px solid rgba(201,171,119,.25)}
+.wall.left{width:520px;height:400px;left:-260px;background:linear-gradient(90deg,#14110c,#201a13);transform:rotateY(90deg)}
+.wall.right{width:520px;height:400px;right:-260px;background:linear-gradient(270deg,#14110c,#201a13);transform:rotateY(-90deg)}
+.floor{width:640px;height:520px;top:400px;background:repeating-linear-gradient(90deg,#2a2117 0 78px,#241b12 78px 80px),linear-gradient(#2a2117,#1a140d);transform:rotateX(90deg);transform-origin:top}
+.ceiling{width:640px;height:520px;top:-520px;background:#100e0a;transform:rotateX(-90deg);transform-origin:bottom}
+.art{border:6px solid #a98a5b;background:linear-gradient(150deg,#3d3424,#191510 60%,#57482c);transform:translateZ(-252px)}
+.art.a1{width:120px;height:160px;left:52px;top:56px}.art.a2{width:84px;height:110px;left:196px;top:82px}
+.tv{width:250px;height:142px;right:56px;top:66px;background:linear-gradient(140deg,#2c3844,#0a0d10 55%,#3a2f1c);border:3px solid #050505;box-shadow:0 0 60px rgba(201,171,119,.18);transform:translateZ(-248px)}
+.sofa{width:330px;height:96px;left:70px;bottom:44px;background:linear-gradient(180deg,#e8dfcd,#cbbfa4);transform:translateZ(-40px);box-shadow:0 34px 40px rgba(0,0,0,.5)}
+.sofa::before{content:"";position:absolute;left:-16px;right:-16px;top:-58px;height:66px;background:linear-gradient(180deg,#efe6d4,#d8cbb0)}
+.sofa i{display:inline-block;width:31%;height:74px;margin:10px 1%;background:rgba(20,18,14,.08);border:1px solid rgba(20,18,14,.1)}
+.table{width:190px;height:14px;left:150px;bottom:16px;background:linear-gradient(90deg,#8a6f45,#c9ab77,#8a6f45);transform:translateZ(70px);box-shadow:0 26px 30px rgba(0,0,0,.55)}
+.lamp{width:8px;height:190px;right:96px;bottom:40px;background:#a98a5b;transform:translateZ(-120px)}
+.lamp i{position:absolute;left:-34px;top:-52px;width:76px;height:54px;background:radial-gradient(circle at 50% 80%,#ffe9bb,#c9ab77 70%);clip-path:polygon(22% 0,78% 0,100% 100%,0 100%);box-shadow:0 0 70px 26px rgba(255,220,150,.28)}
+.rug{width:420px;height:210px;left:60px;bottom:-96px;background:radial-gradient(ellipse at center,rgba(169,138,91,.4),rgba(90,72,44,.25) 65%,transparent 72%);transform:rotateX(90deg) translateZ(0)}
+.shelf{width:150px;height:230px;left:18px;bottom:30px;border:2px solid rgba(201,171,119,.55);transform:translateZ(-210px)}
+.shelf i{display:block;height:2px;background:rgba(201,171,119,.55);margin:56px 0}
+.tag{font-size:10px;letter-spacing:.24em;text-transform:uppercase;color:#f6f1e7;background:rgba(12,11,9,.82);border:1px solid rgba(201,171,119,.65);padding:9px 14px;white-space:nowrap}
+.tag.t1{right:70px;top:36px;transform:translateZ(-200px)}
+.tag.t2{left:120px;bottom:170px;transform:translateZ(10px)}
+.tag.t3{left:44px;top:26px;transform:translateZ(-200px)}
+.room-hint{position:absolute;left:0;right:0;bottom:22px;text-align:center;font-size:10px;letter-spacing:.4em;text-transform:uppercase;color:rgba(246,241,231,.5);pointer-events:none}
+@media(max-width:760px){.room3d-wrap{height:440px}.room3d{transform:scale(.62) rotateX(-8deg) rotateY(-18deg)}}
 </style>
-
-<section id="scan"><div class="wrap">
-<p class="kicker reveal">Interactive demo · 60 seconds</p>
-<h2 class="reveal">Watch a room become a <span class="grad">report</span></h2>
-<p class="sub reveal">This is the feeling, in miniature: your video goes in, a priced, room-by-room list comes out. Pick a room, run the scan — or tap any object yourself.</p>
-
-<div class="scan-shell reveal" id="scanShell">
-<div class="scan-top">
-<div><small>Demo home · Fictional data</small><b>Room scan</b></div>
-<div class="room-tabs" role="tablist" aria-label="Choose a demo room">
-<button class="room-tab active" data-room="living" role="tab" aria-selected="true">🛋️ Living room</button>
-<button class="room-tab" data-room="kitchen" role="tab" aria-selected="false">🍳 Kitchen</button>
-<button class="room-tab" data-room="bedroom" role="tab" aria-selected="false">🛏️ Bedroom</button>
-<button class="room-tab" data-room="office" role="tab" aria-selected="false">💻 Home office</button>
-</div>
-</div>
-<div class="scan-body">
-<div class="room-view" id="roomView">
-<div class="room-glow"></div><div class="room-floor"></div>
-<span class="hud tl" id="hudRoom">● Living room</span>
-<span class="hud tr" id="hudCount">0 / 4 cataloged</span>
-<div id="hotspots"></div>
-<div class="scan-beam" aria-hidden="true"></div>
-</div>
-<aside class="scan-side">
-<h3>Your report, building itself</h3>
-<p class="hint">Every item: room, brand/model if visible, photo reference, estimated replacement value.</p>
-<ul class="found-list" id="foundList"><li class="found-empty" style="display:block">Nothing cataloged yet.<br>Press <strong style="color:#fff">Run scan</strong> — or tap an object.</li></ul>
-<div class="progress" aria-hidden="true"><i id="progressBar"></i></div>
-<div class="progress-label"><span id="progressText">0% of this room</span><span>Demo values are estimates</span></div>
-<div class="scan-total"><div><small>Cataloged so far</small><b id="scanTotal">$0</b></div><span id="scanCount">0 items</span></div>
-<div class="scan-actions">
-<button class="btn" id="runScan" type="button">▶ Run scan</button>
-<button class="btn ghost" id="resetScan" type="button">Reset</button>
-</div>
-</aside>
-</div>
-</div>
-<p class="demo-note reveal">Demo data is fictional. In a real report we catalog every room from your videos — closets, drawers, garage and storage included.</p>
-</div></section>
+</section>
 
 <section id="how"><div class="wrap">
-<p class="kicker reveal">How it works</p>
-<h2 class="reveal">Four steps. <span class="grad">One slow walk</span> with your phone.</h2>
-<p class="sub reveal">Your only job is filming. Everything after that — the listing, the pricing, the report — is done for you.</p>
-<div class="grid">
-<div class="card tilt reveal"><span class="ghost">01</span><div class="stepnum">1</div><h3>Film each room</h3><p>Walk slowly, open closets and drawers, say brand names out loud. We send a simple filming checklist first — a phone is enough.</p></div>
-<div class="card tilt reveal d1"><span class="ghost">02</span><div class="stepnum">2</div><h3>Upload privately</h3><p>After booking you get your own private upload link. Never send videos before that — and never film documents or passwords.</p></div>
-<div class="card tilt reveal d2"><span class="ghost">03</span><div class="stepnum">3</div><h3>We catalog everything</h3><p>Item, room, quantity, visible brand/model/serial, photo reference and estimated replacement value — checked line by line.</p></div>
-<div class="card tilt reveal d3"><span class="ghost">04</span><div class="stepnum">4</div><h3>You receive your report</h3><p>PDF + editable spreadsheet, plus a short list of anything worth adding (a serial number here, a receipt there). Store copies outside your home.</p></div>
+<div class="split reveal">
+<div><div class="eyebrow">How it works</div><h2>Four steps.<br><em>One slow walk</em> with your phone.</h2></div>
+<p class="lede">Your only job is filming. Everything after that — the listing, the pricing, the report — is done for you.</p>
+</div>
+<div class="steps reveal">
+<div class="step"><div class="no">01</div><h3>Film each room</h3><p>Walk slowly, open closets and drawers, say brand names out loud. We send a simple filming checklist first — a phone is enough.</p></div>
+<div class="step"><div class="no">02</div><h3>Upload privately</h3><p>After booking you get your own private upload link. Never send videos before that — and never film documents or passwords.</p></div>
+<div class="step"><div class="no">03</div><h3>We catalog everything</h3><p>Item, room, quantity, visible brand/model/serial, photo reference and estimated replacement value — checked line by line.</p></div>
+<div class="step"><div class="no">04</div><h3>You receive your report</h3><p>PDF + editable spreadsheet, plus a short list of anything worth adding. Store copies outside your home.</p></div>
 </div>
 </div></section>
 
-<section id="demo"><div class="wrap">
-<p class="kicker reveal">Sample report</p>
-<h2 class="reveal">What lands in <span class="grad">your inbox</span></h2>
-<p class="sub reveal">A short excerpt from a fictional demo home. Your report covers every room, with photo references for each item.</p>
-<div class="table-shell reveal"><div class="table-scroll"><table>
-<thead><tr><th>Room</th><th>Item</th><th>Brand / model (if visible)</th><th class="num">Est. replacement</th></tr></thead>
-<tbody>
+<section class="dark" id="scan"><div class="wrap">
+<div class="split reveal">
+<div><div class="eyebrow">Interactive demo · 60 seconds</div><h2>Watch a room become <em>a report</em></h2></div>
+<p class="lede">Your video goes in, a priced, room-by-room list comes out. Pick a room, run the scan — or tap any object yourself.</p>
+</div>
+<div class="demo reveal">
+<div>
+<div class="tabs" id="tabs"></div>
+<div class="room" id="room"><div class="scanline"></div><div id="objs"></div></div>
+<p class="fine">Demo data is fictional. In a real report we catalog every room from your videos — closets, drawers, garage and storage included.</p>
+</div>
+<div class="demo-side">
+<h3>Your report, building itself</h3>
+<p>Every item: room, brand/model if visible, photo reference, estimated replacement value.</p>
+<div class="log" id="log"><div><span style="color:rgba(246,241,231,.5)">Nothing cataloged yet — run the scan, or tap an object.</span><b></b></div></div>
+<div class="demo-total"><span>Cataloged so far</span><b id="total">$0</b></div>
+<button class="btn btn-gold" id="run" style="border:0;cursor:pointer;font-family:var(--sans)">Run scan</button>
+<button class="btn-line" id="reset" style="margin-left:12px">Reset</button>
+</div>
+</div>
+</div></section>
+
+<section><div class="wrap">
+<div class="split reveal">
+<div><div class="eyebrow">Sample report</div><h2>What lands in <em>your inbox</em></h2></div>
+<p class="lede">A short excerpt from a fictional demo home. Your report covers every room, with photo references for each item.</p>
+</div>
+<div class="reveal"><table>
+<tr><th>Room</th><th>Item</th><th>Brand / model (if visible)</th><th class="num">Est. replacement</th></tr>
 <tr><td>Living room</td><td>65″ 4K TV</td><td>Samsung QLED</td><td class="num">$899</td></tr>
 <tr><td>Living room</td><td>3-seat sofa</td><td>—</td><td class="num">$1,200</td></tr>
 <tr><td>Kitchen</td><td>Stand mixer</td><td>KitchenAid Artisan</td><td class="num">$379</td></tr>
@@ -345,317 +319,173 @@ td .room{color:var(--faint);font-size:13px;display:block}
 <tr><td>Bedroom</td><td>Queen bed + mattress</td><td>—</td><td class="num">$1,450</td></tr>
 <tr><td>Home office</td><td>Laptop</td><td>Apple MacBook Air</td><td class="num">$999</td></tr>
 <tr><td>Garage</td><td>Cordless drill set</td><td>DeWalt 20V</td><td class="num">$199</td></tr>
-<tr class="total-row"><td>Demo excerpt total</td><td colspan="2">8 of the items shown</td><td class="num">$6,022</td></tr>
-</tbody></table></div></div>
-<p class="demo-note reveal">Demo data is fictional. Values in real reports are good-faith estimates for record-keeping — not certified appraisals.</p>
+<tr class="total"><td colspan="3">Demo excerpt total · 8 of the items shown</td><td class="num">$6,022</td></tr>
+</table>
+<p class="tbl-note">Demo data is fictional. Values in real reports are good-faith estimates for record-keeping — not certified appraisals.</p></div>
 </div></section>
 
-<section><div class="wrap">
-<p class="kicker reveal">Honest comparison</p>
-<h2 class="reveal">Why not an app — <span class="grad">or a local crew?</span></h2>
-<p class="sub reveal">Apps still make you do all the cataloging. Local services send a stranger through your home and charge accordingly. This is the middle path.</p>
-<div class="table-shell reveal"><div class="table-scroll"><table class="compare">
-<thead><tr><th></th><th>This service</th><th>DIY inventory app</th><th>Local in-home service</th></tr></thead>
-<tbody>
-<tr><td>Who does the cataloging?</td><td class="yes">We do</td><td>You do</td><td>They do</td></tr>
-<tr><td>Stranger in your home?</td><td class="yes">No</td><td>No</td><td class="no">Yes</td></tr>
-<tr><td>Typical cost</td><td class="yes">$149–$399 flat</td><td>Subscription + your hours</td><td>$249–$1,500+</td></tr>
-<tr><td>Available</td><td class="yes">Anywhere in the US</td><td>Anywhere</td><td>Your city only</td></tr>
-<tr><td>You receive</td><td class="yes">PDF + editable spreadsheet</td><td>Data locked in the app</td><td>Report</td></tr>
-</tbody></table></div></div>
+<section style="padding-top:0"><div class="wrap">
+<div class="split reveal">
+<div><div class="eyebrow">Honest comparison</div><h2>Why not an app —<br><em>or a local crew?</em></h2></div>
+<p class="lede">Apps still make you do all the cataloging. Local services send a stranger through your home and charge accordingly. This is the middle path.</p>
+</div>
+<div class="reveal"><table class="cmp">
+<tr><th></th><th class="us">This service</th><th>DIY inventory app</th><th>Local in-home service</th></tr>
+<tr><td>Who does the cataloging?</td><td class="us">We do</td><td>You do</td><td>They do</td></tr>
+<tr><td>Stranger in your home?</td><td class="us">No</td><td>No</td><td>Yes</td></tr>
+<tr><td>Typical cost</td><td class="us">$149–$399 flat</td><td>Subscription + your hours</td><td>$249–$1,500+</td></tr>
+<tr><td>Available</td><td class="us">Anywhere in the US</td><td>Anywhere</td><td>Your city only</td></tr>
+<tr><td>You receive</td><td class="us">PDF + editable spreadsheet</td><td>Data locked in the app</td><td>Report</td></tr>
+</table></div>
 </div></section>
-
-<style>
-/* pricing */
-.price-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(268px,1fr));gap:20px;align-items:stretch;perspective:1200px}
-.price-card{text-align:center;padding:38px 30px;display:flex;flex-direction:column}
-.price-card.pop{border:1px solid rgba(34,211,238,.65);background:linear-gradient(165deg,rgba(34,211,238,.14),rgba(139,92,246,.12));box-shadow:0 30px 70px rgba(34,211,238,.18),var(--shadow)}
-.badge{position:absolute;top:18px;left:50%;transform:translateX(-50%);background:linear-gradient(135deg,#67e8f9,#3b82f6);color:#04121f;font-size:11.5px;font-weight:900;letter-spacing:.14em;padding:6px 16px;border-radius:999px;white-space:nowrap;box-shadow:0 10px 24px rgba(34,211,238,.45)}
-.price{font-size:58px;font-weight:900;letter-spacing:-.04em;line-height:1;margin:14px 0 6px;background:linear-gradient(180deg,#fff,#93c5fd);-webkit-background-clip:text;background-clip:text;color:transparent}
-.price-card.pop .price{background:linear-gradient(180deg,#fef3c7,#f59e0b);-webkit-background-clip:text;background-clip:text}
-.price-sub{color:var(--muted);margin:0}
-ul.tick{list-style:none;padding:0;margin:24px 0 28px;text-align:left;flex:1}
-ul.tick li{padding:8px 0 8px 32px;position:relative;color:var(--muted);border-bottom:1px solid rgba(148,197,255,.08)}
-ul.tick li:last-child{border-bottom:none}
-ul.tick li::before{content:"✓";position:absolute;left:4px;color:var(--good);font-weight:900}
-.price-card .btn{justify-content:center;width:100%}
-
-/* faq */
-details{background:var(--glass);border:1px solid var(--line);border-radius:18px;padding:0 24px;margin-bottom:13px;backdrop-filter:blur(12px);transition:border-color .3s,background .3s}
-details:hover,details[open]{border-color:rgba(34,211,238,.5);background:var(--glass2)}
-summary{font-weight:750;cursor:pointer;font-size:17px;padding:20px 34px 20px 0;position:relative;list-style:none}
-summary::-webkit-details-marker{display:none}
-summary::after{content:"+";position:absolute;right:2px;top:50%;transform:translateY(-50%);width:30px;height:30px;border-radius:10px;display:flex;align-items:center;justify-content:center;background:rgba(34,211,238,.14);color:var(--cyan);font-size:20px;font-weight:800;transition:transform .35s}
-details[open] summary::after{transform:translateY(-50%) rotate(45deg)}
-details p{color:var(--muted);margin:0 0 22px;max-width:820px}
-
-/* cta */
-.cta{position:relative;overflow:hidden;text-align:center;border-radius:32px;padding:70px 34px;border:1px solid rgba(251,191,36,.4);background:
- radial-gradient(700px 340px at 50% -10%,rgba(251,191,36,.28),transparent 65%),
- radial-gradient(600px 320px at 85% 115%,rgba(139,92,246,.3),transparent 65%),
- linear-gradient(160deg,rgba(16,34,66,.95),rgba(6,14,32,.97));box-shadow:var(--shadow)}
-.cta h2{font-size:clamp(32px,4.6vw,52px)}
-.cta p{color:var(--muted);max-width:660px;margin:0 auto 32px;font-size:17.5px}
-.cta .btn{font-size:18px;padding:19px 36px}
-.cta small{display:block;margin-top:20px;color:var(--faint)}
-.guide-link{text-align:center;color:var(--muted);padding:44px 0 6px}
-.guide-link a{font-weight:750;text-decoration:none;border-bottom:1px solid rgba(34,211,238,.5)}
-footer{position:relative;z-index:1;margin-top:70px;border-top:1px solid var(--line);background:rgba(3,7,16,.7);backdrop-filter:blur(14px);color:var(--faint);padding:38px 0 46px;font-size:14px;text-align:center}
-.sticky-cta{display:none}
-:focus-visible{outline:3px solid var(--cyan);outline-offset:3px;border-radius:6px}
-
-@media(max-width:1020px){
- .hero-grid{grid-template-columns:1fr;gap:36px}
- .stage{max-width:560px;margin:auto;width:100%}
- .nav-links{display:none}
- .nav-cta{margin-left:auto}
-}
-@media(max-width:640px){
- .hero{padding:52px 0 10px}
- section{padding:62px 0 6px}
- .hero-btns .btn{width:100%;justify-content:center}
- .chip.c1{left:0}.chip.c2{right:0}
- .hotspot .obj{width:66px;height:66px;font-size:36px;border-radius:20px}
- .hotspot .ring{width:66px;height:66px;top:33px}
- .hotspot .tag{font-size:11px;padding:4px 9px}
- .sticky-cta{display:block;position:fixed;left:12px;right:12px;bottom:calc(12px + env(safe-area-inset-bottom));z-index:70}
- .sticky-cta a{display:block;text-align:center;background:linear-gradient(135deg,#fcd34d,var(--gold2));color:#201304;font-weight:850;padding:16px;border-radius:17px;text-decoration:none;font-size:16px;box-shadow:0 18px 40px rgba(245,158,11,.45)}
- body{padding-bottom:92px}
- .cta{padding:52px 22px}.cta .btn{width:100%;justify-content:center}
-}
-@media(prefers-reduced-motion:reduce){
- *,*::before,*::after{animation-duration:.01ms!important;animation-iteration-count:1!important;transition-duration:.01ms!important;scroll-behavior:auto!important}
- .reveal{opacity:1;transform:none}
-}
-</style>
-
-<section><div class="wrap">
-<p class="kicker reveal">Beyond the list</p>
-<h2 class="reveal">More than a list — <span class="grad">the checks others charge extra for</span></h2>
-<p class="sub reveal">A list alone does not protect you. Your report also flags the gaps that cost homeowners money after a loss.</p>
-<div class="grid">
-<div class="card tilt reveal"><div class="ic-badge">🧭</div><h3>Coverage-gap flag</h3><p>We total your estimated replacement value by room and for the whole home, so you can compare it with your policy limit and ask your insurer if you are under-covered. We do not sell insurance.</p></div>
-<div class="card tilt reveal d1"><div class="ic-badge">🧾</div><h3>Warranty &amp; receipt flags</h3><p>Appliances and electronics are flagged where a receipt, warranty date or serial photo would strengthen your records — added later, only if you choose.</p></div>
-<div class="card tilt reveal d2"><div class="ic-badge">💎</div><h3>High-value summary</h3><p>Jewelry, instruments, tools and collections get their own page, so scheduled-item questions for your insurer are easy to spot.</p></div>
-<div class="card tilt reveal"><div class="ic-badge">📦</div><h3>Moving box labels</h3><p>Moving soon? Your spreadsheet includes a printable box-label list by room, so movers and family know what goes where.</p></div>
-<div class="card tilt reveal d1"><div class="ic-badge">🔎</div><h3>Searchable, not locked in</h3><p>Your editable spreadsheet is searchable by item, room or brand — no subscription, no app account, your files stay yours.</p></div>
-<div class="card tilt reveal d2"><div class="ic-badge">✏️</div><h3>One free correction round</h3><p>Spot something we missed or misnamed? Send one correction list within 14 days and we update your report at no charge.</p></div>
+<section style="padding-top:0"><div class="wrap">
+<div class="split reveal">
+<div><div class="eyebrow">Beyond the list</div><h2>More than a list —<br><em>the checks others charge extra for</em></h2></div>
+<p class="lede">A list alone does not protect you. Your report also flags the gaps that cost homeowners money after a loss.</p>
+</div>
+<div class="feats reveal">
+<div class="feat"><div class="rn">i.</div><h3>Coverage-gap flag</h3><p>We total your estimated replacement value by room and for the whole home, so you can compare it with your policy limit and ask your insurer if you are under-covered. We do not sell insurance.</p></div>
+<div class="feat"><div class="rn">ii.</div><h3>Warranty &amp; receipt flags</h3><p>Appliances and electronics are flagged where a receipt, warranty date or serial photo would strengthen your records — added later, only if you choose.</p></div>
+<div class="feat"><div class="rn">iii.</div><h3>High-value summary</h3><p>Jewelry, instruments, tools and collections get their own page, so scheduled-item questions for your insurer are easy to spot.</p></div>
+<div class="feat"><div class="rn">iv.</div><h3>Moving box labels</h3><p>Moving soon? Your spreadsheet includes a printable box-label list by room, so movers and family know what goes where.</p></div>
+<div class="feat"><div class="rn">v.</div><h3>Searchable, not locked in</h3><p>Your editable spreadsheet is searchable by item, room or brand — no subscription, no app account, your files stay yours.</p></div>
+<div class="feat"><div class="rn">vi.</div><h3>One free correction round</h3><p>Spot something we missed or misnamed? Send one correction list within 14 days and we update your report at no charge.</p></div>
 </div>
 </div></section>
 
-<section><div class="wrap">
-<p class="kicker reveal">Who this is for</p>
-<h2 class="reveal">The moments people wish they had <span class="grad">done this earlier</span></h2>
-<div class="grid">
-<div class="card tilt reveal"><div class="ic-badge">🏡</div><h3>New homeowners</h3><p>Film while rooms are still tidy, before life fills every closet.</p></div>
-<div class="card tilt reveal d1"><div class="ic-badge">🔥</div><h3>Wildfire &amp; hurricane areas</h3><p>Documentation ready before evacuation season, stored safely outside the home.</p></div>
-<div class="card tilt reveal d2"><div class="ic-badge">🕊️</div><h3>Downsizing &amp; estates</h3><p>A clear record for family decisions, without arguments about what was there.</p></div>
-<div class="card tilt reveal d3"><div class="ic-badge">🔑</div><h3>Renters</h3><p>Your landlord insures the building, not your belongings. Document yours.</p></div>
+<section style="padding-top:0"><div class="wrap">
+<div class="split reveal">
+<div><div class="eyebrow">Who this is for</div><h2>The moments people wish they had <em>done this earlier</em></h2></div>
+</div>
+<div class="who reveal">
+<div><h3>New homeowners</h3><p>Film while rooms are still tidy, before life fills every closet.</p></div>
+<div><h3>Wildfire &amp; hurricane areas</h3><p>Documentation ready before evacuation season, stored safely outside the home.</p></div>
+<div><h3>Downsizing &amp; estates</h3><p>A clear record for family decisions, without arguments about what was there.</p></div>
+<div><h3>Renters</h3><p>Your landlord insures the building, not your belongings. Document yours.</p></div>
 </div>
 </div></section>
 
-<section id="pricing"><div class="wrap">
-<p class="kicker reveal">Pricing</p>
-<h2 class="reveal">Flat, honest pricing. <span class="grad">No surprises after.</span></h2>
-<p class="sub reveal">Your exact quote is confirmed before any payment. If your home is larger or holds special collections, we tell you first.</p>
-<div class="price-grid">
-<div class="card price-card tilt reveal"><h3>Apartment</h3><div class="price">$149</div><p class="price-sub">Up to 2 bedrooms</p>
-<ul class="tick"><li>Every room cataloged</li><li>Photo references</li><li>PDF + spreadsheet</li><li>Missing-info checklist</li></ul>
-<a class="btn ghost" href="#book">Get my quote</a></div>
-<div class="card price-card pop tilt reveal d1"><span class="badge">MOST POPULAR</span><h3 style="margin-top:22px">House</h3><div class="price">$249</div><p class="price-sub">Up to 4 bedrooms</p>
-<ul class="tick"><li>Everything in Apartment</li><li>Garage &amp; storage included</li><li>High-value items summary</li><li>PDF + spreadsheet</li></ul>
-<a class="btn" href="#book">Get my quote →</a></div>
-<div class="card price-card tilt reveal d2"><h3>Large Home</h3><div class="price">$399</div><p class="price-sub">5+ bedrooms / collections</p>
-<ul class="tick"><li>Everything in House</li><li>Collections itemized</li><li>Priority delivery slot</li><li>PDF + spreadsheet</li></ul>
-<a class="btn ghost" href="#book">Get my quote</a></div>
+<section id="pricing" style="padding-top:20px"><div class="wrap">
+<div class="split reveal">
+<div><div class="eyebrow">Pricing</div><h2>Flat, honest pricing.<br><em>No surprises after.</em></h2></div>
+<p class="lede">Your exact quote is confirmed before any payment. If your home is larger or holds special collections, we tell you first.</p>
 </div>
-<p class="demo-note reveal">Annual update: <strong style="color:#fcd34d">$49/year</strong> — send new videos of what changed, we refresh your report. Renters: the Apartment plan works for your belongings too.</p>
+<div class="prices reveal">
+<div class="plan"><div class="tag">Apartment</div><h3>The Apartment</h3><div class="sub">Up to 2 bedrooms</div>
+<div class="price"><sup>$</sup>149</div>
+<ul><li>Every room cataloged</li><li>Photo references</li><li>PDF + spreadsheet</li><li>Missing-info checklist</li></ul>
+<a class="btn btn-dark" href="#book">Get my quote</a></div>
+<div class="plan featured"><div class="tag">Most popular</div><h3>The House</h3><div class="sub">Up to 4 bedrooms</div>
+<div class="price"><sup>$</sup>249</div>
+<ul><li>Everything in Apartment</li><li>Garage &amp; storage included</li><li>High-value items summary</li><li>PDF + spreadsheet</li></ul>
+<a class="btn btn-gold" href="#book">Get my quote</a></div>
+<div class="plan"><div class="tag">Large home</div><h3>The Estate</h3><div class="sub">5+ bedrooms / collections</div>
+<div class="price"><sup>$</sup>399</div>
+<ul><li>Everything in House</li><li>Collections itemized</li><li>Priority delivery slot</li><li>PDF + spreadsheet</li></ul>
+<a class="btn btn-dark" href="#book">Get my quote</a></div>
+</div>
+<p class="annual reveal">Annual update — <b>$49/year</b> · send new videos of what changed, we refresh your report. Renters: the Apartment plan works for your belongings too.</p>
 </div></section>
 
-<section><div class="wrap">
-<p class="kicker reveal">Trust, in plain words</p>
-<h2 class="reveal">Your privacy, and our limits — <span class="grad">no fine print games</span></h2>
-<p class="sub reveal">Trust is the whole product here, so here is exactly where the lines are.</p>
-<div class="grid">
-<div class="card tilt reveal"><div class="ic-badge">🔒</div><h3>Private by design</h3><p>Your videos are used only to prepare your report, uploaded through your own private link. Working copies are deleted after delivery and the agreed retention window. We never share or sell client media.</p></div>
-<div class="card tilt reveal d1"><div class="ic-badge">🚫</div><h3>Never film these</h3><p>Documents, passwords, safe combinations, financial records, or people who haven't consented. If it shouldn't be in a stranger's hands, keep it out of frame.</p></div>
-<div class="card tilt reveal d2"><div class="ic-badge">⚖️</div><h3>Estimates, not appraisals</h3><p>Values are good-faith estimates for your records. We are not certified appraisers, we do not negotiate insurance claims, and no one can guarantee a claim outcome. Anyone who promises that is not being honest with you.</p></div>
+<section style="padding-top:40px"><div class="wrap">
+<div class="split reveal">
+<div><div class="eyebrow">Trust, in plain words</div><h2>Your privacy, and our limits —<br><em>no fine print games</em></h2></div>
+<p class="lede">Trust is the whole product here, so here is exactly where the lines are.</p>
+</div>
+<div class="trust reveal">
+<div><h3>Private by design</h3><p>Your videos are used only to prepare your report, uploaded through your own private link. Working copies are deleted after delivery and the agreed retention window. We never share or sell client media.</p></div>
+<div><h3>Never film these</h3><p>Documents, passwords, safe combinations, financial records, or people who haven't consented. If it shouldn't be in a stranger's hands, keep it out of frame.</p></div>
+<div><h3>Estimates, not appraisals</h3><p>Values are good-faith estimates for your records. We are not certified appraisers, we do not negotiate insurance claims, and no one can guarantee a claim outcome. Anyone who promises that is not being honest with you.</p></div>
 </div>
 </div></section>
 
-<section id="faq"><div class="wrap">
-<p class="kicker reveal">FAQ</p>
-<h2 class="reveal">Questions, <span class="grad">answered</span></h2>
-<p class="sub reveal">Anything else on your mind, ask in your booking email — we reply before you pay anything.</p>
-<details class="reveal"><summary>Do I need receipts?</summary><p>No. Your report flags high-value items where adding a receipt later would strengthen your records, but you can start with none.</p></details>
-<details class="reveal"><summary>How long does it take?</summary><p>Typical delivery target is 5–7 business days after your complete upload. Your date is confirmed at booking, before payment.</p></details>
-<details class="reveal"><summary>What if I miss something while filming?</summary><p>Your report includes a missing-information checklist. Send a short extra clip of anything you forgot and we add it before final delivery.</p></details>
-<details class="reveal"><summary>Is this only for insurance?</summary><p>No. Clients also use it before a move, for estate and downsizing records, for divorce documentation, and simply to know what they own.</p></details>
-<details class="reveal"><summary>Can you tell me if I am under-insured?</summary><p>We show your estimated totals so you can compare with your policy limit. Only your insurer or agent can confirm your coverage — we flag the question, we do not answer it for them.</p></details>
-<details class="reveal"><summary>How do I pay?</summary><p>After your quote is confirmed, we send a secure payment invoice. We never ask for card details by email.</p></details>
-<details class="reveal"><summary>What if my home is bigger than the plans?</summary><p>Tell us the size in your first email. We confirm the exact price before any payment — if it doesn't suit you, you owe nothing.</p></details>
+<section id="faq" style="padding-top:40px"><div class="wrap">
+<div class="split reveal">
+<div><div class="eyebrow">FAQ</div><h2>Questions, <em>answered</em></h2></div>
+<p class="lede">Anything else on your mind, ask in your booking email — we reply before you pay anything.</p>
+</div>
+<div class="reveal">
+<details><summary>Do I need receipts?</summary><p>No. Your report flags high-value items where adding a receipt later would strengthen your records, but you can start with none.</p></details>
+<details><summary>How long does it take?</summary><p>Typical delivery target is 5–7 business days after your complete upload. Your date is confirmed at booking, before payment.</p></details>
+<details><summary>What if I miss something while filming?</summary><p>Your report includes a missing-information checklist. Send a short extra clip of anything you forgot and we add it before final delivery.</p></details>
+<details><summary>Is this only for insurance?</summary><p>No. Clients also use it before a move, for estate and downsizing records, for divorce documentation, and simply to know what they own.</p></details>
+<details><summary>Can you tell me if I am under-insured?</summary><p>We show your estimated totals so you can compare with your policy limit. Only your insurer or agent can confirm your coverage — we flag the question, we do not answer it for them.</p></details>
+<details><summary>How do I pay?</summary><p>After your quote is confirmed, we send a secure payment invoice. We never ask for card details by email.</p></details>
+<details><summary>What if my home is bigger than the plans?</summary><p>Tell us the size in your first email. We confirm the exact price before any payment — if it doesn't suit you, you owe nothing.</p></details>
+</div>
 </div></section>
 
-<section id="book"><div class="wrap">
-<div class="cta reveal">
-<p class="kicker" style="color:#fcd34d">Start with a quote — pay later</p>
-<h2>Before the bad day,<br>not after it.</h2>
+<div class="final" id="book"><div class="wrap reveal">
+<div class="eyebrow">Start with a quote — pay later</div>
+<h2>Before the bad day,<br><em>not after it.</em></h2>
 <p>Email your home size and city/state. We reply with your confirmed quote and filming checklist. Do not send videos, documents or passwords until we reply with your private upload link.</p>
-<a class="btn" href="mailto:senoritasaraemail@gmail.com?subject=Home%20Inventory%20Booking&body=Home%20size%20(bedrooms)%3A%0ACity%2Fstate%3A%0AAnything%20special%20(collections%2C%20garage%2C%20storage)%3A">✉️ Email to book — quote first, pay later</a>
-<small>Flat $149–$399 · Annual update $49/year · Anywhere in the US</small>
-</div>
-<p class="guide-link reveal">Free guide: <a href="../guide-home-inventory-for-insurance.html">How to Make a Home Inventory for Insurance — room-by-room checklist</a></p>
-</div></section>
+<a class="btn btn-gold" href="mailto:senoritasaraemail@gmail.com?subject=Home%20Inventory%20Booking&body=Home%20size%20(bedrooms)%3A%0ACity%2Fstate%3A%0AAnything%20special%20(collections%2C%20garage%2C%20storage)%3A">Email to book — quote first, pay later</a>
+<p style="margin-top:36px;font-size:12px;letter-spacing:.3em;text-transform:uppercase;color:rgba(246,241,231,.5)">Flat $149–$399 · Annual update $49/year · Anywhere in the US</p>
+</div></div>
 
-<footer><div class="wrap">Remote Home Inventory Service · Estimates only, not appraisals · No insurance claim outcome is guaranteed · Statistic: Triple-I / Munich Re homeowner survey</div></footer>
-<div class="sticky-cta"><a href="#book">Get my confirmed quote — $149–$399</a></div>
+<footer><div class="wrap"><div class="foot">
+<div>Free guide: <a href="../guide-home-inventory-for-insurance.html">How to Make a Home Inventory for Insurance — room-by-room checklist</a></div>
+<div>Remote Home Inventory Service · Estimates only, not appraisals · No insurance claim outcome is guaranteed · Statistic: Triple-I / Munich Re homeowner survey</div>
+</div></div></footer>
+<a class="sticky-cta" href="#book">Get my confirmed quote — $149–$399</a>
 
 <script>
+const $=s=>document.querySelector(s),$$=s=>[...document.querySelectorAll(s)];
+const io=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting){e.target.classList.add('in');io.unobserve(e.target)}}),{threshold:.12});
+$$('.reveal').forEach(el=>io.observe(el));
+/* count up */
+const cio=new IntersectionObserver(es=>es.forEach(e=>{if(!e.isIntersecting)return;cio.unobserve(e.target);
+const end=+e.target.dataset.count,t0=performance.now();
+(function tick(t){const p=Math.min(1,(t-t0)/1400);e.target.textContent=Math.round(end*(1-Math.pow(1-p,3)));if(p<1)requestAnimationFrame(tick)})(t0)}),{threshold:.5});
+$$('[data-count]').forEach(el=>cio.observe(el));
+/* hero report tilt */
+const tilt=$('#tilt');
+if(matchMedia('(pointer:fine)').matches){
+tilt.parentElement.addEventListener('mousemove',e=>{const r=tilt.getBoundingClientRect();
+const x=(e.clientX-r.left)/r.width-.5,y=(e.clientY-r.top)/r.height-.5;
+tilt.style.transform=`rotateY(${x*14}deg) rotateX(${-y*12}deg)`});
+tilt.parentElement.addEventListener('mouseleave',()=>tilt.style.transform='');
+}
+/* 3D room drag rotate + gentle auto sway */
 (function(){
-"use strict";
-var reduced=window.matchMedia("(prefers-reduced-motion: reduce)").matches;
-var fine=window.matchMedia("(pointer: fine)").matches;
-
-/* scroll reveal */
-var io=new IntersectionObserver(function(es){es.forEach(function(e){if(e.isIntersecting){e.target.classList.add("in");io.unobserve(e.target);}});},{threshold:.12,rootMargin:"0px 0px -40px 0px"});
-document.querySelectorAll(".reveal").forEach(function(el){io.observe(el);});
-
-/* count-up */
-document.querySelectorAll("[data-count]").forEach(function(el){
- var target=+el.getAttribute("data-count");
- var cio=new IntersectionObserver(function(es){es.forEach(function(e){
-  if(!e.isIntersecting)return;cio.disconnect();
-  if(reduced){el.textContent=target;return;}
-  var t0=null;
-  function step(t){if(!t0)t0=t;var p=Math.min((t-t0)/1400,1);el.textContent=Math.round(target*(1-Math.pow(1-p,3)));if(p<1)requestAnimationFrame(step);}
-  requestAnimationFrame(step);
- });},{threshold:.6});
- cio.observe(el);
-});
-
-/* 3D tilt cards + spotlight */
-if(fine&&!reduced){
- document.querySelectorAll(".tilt").forEach(function(card){
-  card.addEventListener("pointermove",function(ev){
-   var r=card.getBoundingClientRect();
-   var x=(ev.clientX-r.left)/r.width,y=(ev.clientY-r.top)/r.height;
-   card.style.setProperty("--mx",(x*100)+"%");
-   card.style.setProperty("--my",(y*100)+"%");
-   card.style.transform="perspective(950px) rotateY("+((x-.5)*10)+"deg) rotateX("+((.5-y)*10)+"deg) translateY(-6px)";
-  });
-  card.addEventListener("pointerleave",function(){card.style.transform="";});
- });
- /* hero report follows the mouse */
- var stage=document.getElementById("stage"),report=document.getElementById("reportCard");
- if(stage&&report){
-  stage.addEventListener("pointermove",function(ev){
-   var r=stage.getBoundingClientRect();
-   var x=(ev.clientX-r.left)/r.width-.5,y=(ev.clientY-r.top)/r.height-.5;
-   report.style.transform="rotateY("+(-13+x*22)+"deg) rotateX("+(6-y*16)+"deg)";
-  });
-  stage.addEventListener("pointerleave",function(){report.style.transform="rotateY(-13deg) rotateX(6deg)";});
- }
-}
-
-/* ------- interactive room scan demo (fictional data) ------- */
-var ROOMS={
- living:{label:"Living room",items:[
-  {icon:"📺",name:"65″ 4K TV",brand:"Samsung QLED",value:899,x:24,y:34},
-  {icon:"🛋️",name:"3-seat sofa",brand:"Fabric, good condition",value:1200,x:55,y:58},
-  {icon:"🎸",name:"Acoustic guitar",brand:"Taylor 214ce",value:999,x:82,y:36},
-  {icon:"🖼️",name:"Framed artwork",brand:"Set of 3",value:450,x:38,y:78}]},
- kitchen:{label:"Kitchen",items:[
-  {icon:"☕",name:"Espresso machine",brand:"Breville Barista",value:699,x:24,y:36},
-  {icon:"🍰",name:"Stand mixer",brand:"KitchenAid Artisan",value:379,x:54,y:60},
-  {icon:"🧊",name:"French-door fridge",brand:"LG InstaView",value:1899,x:82,y:38},
-  {icon:"🍳",name:"Cookware set",brand:"All-Clad, 10-piece",value:599,x:38,y:80}]},
- bedroom:{label:"Bedroom",items:[
-  {icon:"🛏️",name:"Queen bed + mattress",brand:"Solid wood frame",value:1450,x:28,y:52},
-  {icon:"💍",name:"Jewelry box",brand:"Flagged: high-value page",value:2200,x:60,y:32},
-  {icon:"👗",name:"Wardrobe contents",brand:"Closet, itemized",value:1600,x:84,y:58},
-  {icon:"🪞",name:"Dresser + mirror",brand:"Mid-century style",value:650,x:40,y:82}]},
- office:{label:"Home office",items:[
-  {icon:"💻",name:"Laptop",brand:"Apple MacBook Air",value:999,x:26,y:38},
-  {icon:"🖥️",name:"27″ monitor",brand:"Dell UltraSharp",value:549,x:56,y:60},
-  {icon:"📷",name:"Mirrorless camera",brand:"Sony A7 III + lens",value:1798,x:83,y:36},
-  {icon:"🪑",name:"Ergonomic chair",brand:"Herman Miller Aeron",value:1395,x:40,y:82}]}
-};
-var current="living",found={},timers=[];
-var hotspots=document.getElementById("hotspots"),foundList=document.getElementById("foundList"),
-    totalEl=document.getElementById("scanTotal"),countEl=document.getElementById("scanCount"),
-    hudRoom=document.getElementById("hudRoom"),hudCount=document.getElementById("hudCount"),
-    bar=document.getElementById("progressBar"),pText=document.getElementById("progressText"),
-    shell=document.getElementById("scanShell"),view=document.getElementById("roomView");
-function money(n){return "$"+n.toLocaleString("en-US");}
-function clearTimers(){timers.forEach(clearTimeout);timers=[];}
-function renderRoom(){
- clearTimers();view.classList.remove("scanning");hotspots.innerHTML="";
- hudRoom.textContent="● "+ROOMS[current].label;
- ROOMS[current].items.forEach(function(it,i){
-  var b=document.createElement("button");
-  b.type="button";b.className="hotspot"+(found[current+":"+i]?" found":"");
-  b.style.left=it.x+"%";b.style.top=it.y+"%";
-  b.setAttribute("aria-label","Catalog "+it.name+", estimated "+money(it.value));
-  b.innerHTML='<span class="ring"></span><span class="obj">'+it.icon+'</span><span class="tag">'+it.name+' · <b>'+money(it.value)+'</b></span>';
-  b.addEventListener("click",function(){catalog(i,b);});
-  hotspots.appendChild(b);
- });
- renderList();
-}
-function catalog(i,btn){
- var key=current+":"+i;
- if(found[key])return;
- found[key]=true;
- if(btn)btn.classList.add("found");
- renderList();
-}
-function renderList(){
- var keys=Object.keys(found),total=0;
- foundList.innerHTML="";
- if(!keys.length){
-  foundList.innerHTML='<li class="found-empty" style="display:block">Nothing cataloged yet.<br>Press <strong style="color:#fff">Run scan</strong> — or tap an object.</li>';
- }else{
-  keys.forEach(function(k){
-   var parts=k.split(":"),it=ROOMS[parts[0]].items[+parts[1]];
-   total+=it.value;
-   var li=document.createElement("li");
-   li.innerHTML="<span>"+it.icon+" "+it.name+"<small>"+ROOMS[parts[0]].label+" · "+it.brand+"</small></span><b>"+money(it.value)+"</b>";
-   foundList.appendChild(li);
-  });
- }
- var roomFound=ROOMS[current].items.filter(function(_,i){return found[current+":"+i];}).length;
- var pct=Math.round(roomFound/ROOMS[current].items.length*100);
- totalEl.textContent=money(total);
- countEl.textContent=keys.length+(keys.length===1?" item":" items");
- hudCount.textContent=roomFound+" / "+ROOMS[current].items.length+" cataloged";
- bar.style.width=pct+"%";
- pText.textContent=pct+"% of this room"+(pct===100?" — room complete ✓":"");
-}
-document.querySelectorAll(".room-tab").forEach(function(tab){
- tab.addEventListener("click",function(){
-  document.querySelectorAll(".room-tab").forEach(function(t){t.classList.remove("active");t.setAttribute("aria-selected","false");});
-  tab.classList.add("active");tab.setAttribute("aria-selected","true");
-  current=tab.getAttribute("data-room");
-  renderRoom();
- });
-});
-document.getElementById("runScan").addEventListener("click",function(){
- clearTimers();
- view.classList.remove("scanning");
- void view.offsetWidth;
- view.classList.add("scanning");
- var btns=hotspots.querySelectorAll(".hotspot");
- ROOMS[current].items.forEach(function(it,i){
-  var delay=reduced?60:350+(it.x/100)*2100;
-  timers.push(setTimeout(function(){catalog(i,btns[i]);},delay));
- });
- timers.push(setTimeout(function(){view.classList.remove("scanning");},2900));
-});
-document.getElementById("resetScan").addEventListener("click",function(){
- found={};renderRoom();
-});
-renderRoom();
+const wrap=$('#roomWrap'),room=$('#room3d');let rx=-8,ry=-18,down=false,sx=0,sy=0,auto=true;
+const scale=()=>innerWidth<=760?.62:1;
+const apply=()=>room.style.transform=`scale(${scale()}) rotateX(${rx}deg) rotateY(${ry}deg)`;
+apply();addEventListener('resize',apply);
+wrap.addEventListener('pointerdown',e=>{down=true;auto=false;sx=e.clientX;sy=e.clientY;wrap.setPointerCapture(e.pointerId)});
+wrap.addEventListener('pointermove',e=>{if(!down)return;
+ry=Math.max(-52,Math.min(52,ry+(e.clientX-sx)*.22));
+rx=Math.max(-26,Math.min(10,rx-(e.clientY-sy)*.14));
+sx=e.clientX;sy=e.clientY;apply()});
+['pointerup','pointercancel'].forEach(ev=>wrap.addEventListener(ev,()=>{down=false;setTimeout(()=>auto=true,4000)}));
+if(!matchMedia('(prefers-reduced-motion: reduce)').matches){
+let t=0;(function sway(){t+=.008;if(auto&&!down){ry=-18+Math.sin(t)*13;rx=-8+Math.cos(t*.7)*3;apply()}requestAnimationFrame(sway)})();}
 })();
+/* scan demo */
+const DATA={
+"Living room":[["65″ 4K TV","Samsung QLED",899],["3-seat sofa","Fabric, good condition",1200],["Floor lamp","Brass",180],["Artwork","Framed print",240]],
+"Kitchen":[["Espresso machine","Breville Barista",699],["Stand mixer","KitchenAid Artisan",379],["Refrigerator","French door",1899],["Cookware set","12-piece",320]],
+"Bedroom":[["Queen bed + mattress","Solid wood frame",1450],["Dresser","6-drawer",640],["Nightstands ×2","Pair",280],["Wardrobe contents","Clothing, est.",900]],
+"Home office":[["Laptop","Apple MacBook Air",999],["Desk","Standing desk",549],["Monitor","27″ 4K",429],["Office chair","Ergonomic",389]]};
+let cur="Living room",done=new Set(),total=0;
+const money=n=>"$"+n.toLocaleString();
+function renderTabs(){$('#tabs').innerHTML=Object.keys(DATA).map(r=>
+`<button class="${r===cur?'on':''}" data-room="${r}">${r}</button>`).join('');
+$$('#tabs button').forEach(b=>b.onclick=()=>{cur=b.dataset.room;renderTabs();renderObjs()});}
+function renderObjs(){$('#objs').innerHTML=DATA[cur].map(([n,d,v],i)=>{
+const key=cur+i;return `<button class="obj ${done.has(key)?'done':''}" data-i="${i}">
+<span><span class="nm">${n}</span><small>${d}</small></span><span class="vl">${money(v)}</span></button>`}).join('');
+$$('#objs .obj').forEach(b=>b.onclick=()=>catalog(+b.dataset.i));}
+function catalog(i){const key=cur+i;if(done.has(key))return;done.add(key);
+const[n,d,v]=DATA[cur][i];total+=v;
+const log=$('#log');if(done.size===1)log.innerHTML='';
+log.insertAdjacentHTML('beforeend',`<div><span>${cur} — ${n}</span><b>${money(v)}</b></div>`);
+$('#total').textContent=money(total);renderObjs();}
+$('#run').onclick=()=>{const room=$('#room');room.classList.remove('scanning');void room.offsetWidth;room.classList.add('scanning');
+DATA[cur].forEach((_,i)=>setTimeout(()=>catalog(i),450+i*520));};
+$('#reset').onclick=()=>{done.clear();total=0;$('#total').textContent='$0';
+$('#log').innerHTML='<div><span style="color:rgba(246,241,231,.5)">Nothing cataloged yet — run the scan, or tap an object.</span><b></b></div>';renderObjs();};
+renderTabs();renderObjs();
 </script>
 </body>
 </html>

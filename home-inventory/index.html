@@ -299,6 +299,52 @@ footer{background:var(--black);color:rgba(244,238,225,.48);border-top:1px solid 
  footer{padding:36px 0 96px}
  .reveal{transform:translateY(16px);transition-duration:.6s}
 }
+
+/* CRASH/OVERFLOW FIX 2026-12-27: no horizontal pan, table never cut, drag stays in room */
+html,body{overflow-x:clip!important;max-width:100%}
+body{position:relative}
+*,*::before,*::after{min-width:0}
+img,canvas,video,table{max-width:100%}
+.wrap,section,header,footer,.hero,.hero-scroll{max-width:100%}
+h1,h2,h3,p,a,li,td,th,summary{overflow-wrap:break-word}
+table{table-layout:fixed;width:100%}
+th,td{overflow-wrap:anywhere}
+.demo>*,.split>*,.stats>*,.steps>*,.feats>*,.who>*,.prices>*,.trust>*,.log>div>*,.obj>*,.demo-total>*{min-width:0}
+.obj,.log div,.demo-total{gap:14px}
+.tabs{max-width:100%;overflow-x:auto;scrollbar-width:none}
+.tabs::-webkit-scrollbar{display:none}
+.tabs button{flex:0 0 auto}
+.hero-copy,.hero-copy2{max-width:min(760px,calc(100vw - 40px))}
+.style-switch{max-width:calc(100vw - 40px);flex-wrap:wrap;justify-content:flex-end}
+#scene{touch-action:pan-y;overscroll-behavior:contain}
+@media(max-width:760px){
+ .nav{padding:18px 16px;gap:12px}
+ .logo{font-size:15px;letter-spacing:.18em;white-space:nowrap}
+ .logo small{letter-spacing:.32em}
+ nav.links{gap:0}nav.links .cta-link{letter-spacing:.16em;white-space:nowrap}
+ .eyebrow{letter-spacing:.22em}
+ th{letter-spacing:.1em;padding:12px 6px;font-size:9px;line-height:1.5}
+ td{padding:12px 6px}
+ td:first-child{font-size:16px}
+ td.num,th.num{font-size:15px}
+ tr.total td{font-size:19px}tr.total td.num{font-size:22px}
+ .cmp td:first-child{font-size:12px}
+ .cmp td{font-size:12px;line-height:1.55}
+ .tabs{gap:18px;flex-wrap:nowrap}
+ .tabs button{letter-spacing:.16em;font-size:9px}
+ .obj .nm{font-size:19px}.obj small{letter-spacing:.12em}
+ .log div{font-size:13px}.log b{font-size:17px;white-space:nowrap}
+ .demo-total span{letter-spacing:.18em}
+ .sticky-cta{letter-spacing:.13em;line-height:1.5}
+ .hero-frame{inset:10px}
+}
+
+/* CINEMATIC GRADE 2026-12-27 */
+.hero::after{content:"";position:absolute;inset:0;z-index:2;pointer-events:none;
+ background:radial-gradient(120% 90% at 50% 42%,transparent 55%,rgba(0,0,0,.5) 100%)}
+.film-grain{position:absolute;inset:0;z-index:2;pointer-events:none;opacity:.05;mix-blend-mode:overlay;
+ background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='140' height='140'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.9' numOctaves='2'/%3E%3C/filter%3E%3Crect width='140' height='140' filter='url(%23n)'/%3E%3C/svg%3E")}
+@media(min-width:761px){#scene{filter:saturate(1.06) contrast(1.04)}}
 </style>
 </head>
 <body id="top">
@@ -311,7 +357,7 @@ footer{background:var(--black);color:rgba(244,238,225,.48);border-top:1px solid 
 <div class="hero-scroll" id="heroScroll">
 <div class="hero" id="hero">
 <canvas id="scene" aria-label="Interactive 3D mansion living room. Drag to look around, scroll to enter."></canvas>
-<div class="hero-shade"></div><div class="hero-frame"></div>
+<div class="hero-shade"></div><div class="film-grain"></div><div class="hero-frame"></div>
 <div class="tag3d" data-tag="piano">Grand piano<b>$18,500</b></div>
 <div class="tag3d" data-tag="art">Artwork<b>cataloged</b></div>
 <div class="tag3d" data-tag="sofa">Sofa<b>$4,200</b></div>
@@ -559,12 +605,13 @@ $('#reset').onclick=()=>{done.clear();total=0;$('#total').textContent='$0';
 $('#log').innerHTML='<div><span style="color:rgba(244,238,225,.5)">Nothing cataloged yet — run the scan, or tap an object.</span><b></b></div>';renderObjs();};
 renderTabs();renderObjs();
 </script>
-<script type="importmap">{"imports":{"three":"https://cdn.jsdelivr.net/npm/three@0.160.0/build/three.module.js"}}</script>
+<script type="importmap">{"imports":{"three":"https://cdn.jsdelivr.net/npm/three@0.160.0/build/three.module.js","three/addons/":"https://cdn.jsdelivr.net/npm/three@0.160.0/examples/jsm/"}}</script>
 <script type="module">
 /* A real-time 3D mansion room (Three.js), furnished like a decor-AI render,
    walked through on scroll like a first-person 3D planner, restyled by the
    Evening / Daylight / Noir switch like a photo-restyle tool. */
 import * as THREE from 'three';
+import {RoomEnvironment} from 'three/addons/environments/RoomEnvironment.js';
 const canvas=document.getElementById('scene'),hero=document.getElementById('hero');
 const reduced=matchMedia('(prefers-reduced-motion: reduce)').matches;
 let renderer;
@@ -576,17 +623,19 @@ renderer.powerPreference='high-performance';
 renderer.shadowMap.enabled=true;renderer.shadowMap.type=THREE.PCFSoftShadowMap;
 renderer.toneMapping=THREE.ACESFilmicToneMapping;renderer.toneMappingExposure=1.12;
 const scene=new THREE.Scene();
+try{const pmrem=new THREE.PMREMGenerator(renderer);
+ scene.environment=pmrem.fromScene(new RoomEnvironment(),.04).texture;}catch(_){}
 scene.fog=new THREE.Fog(0x0a0908,18,42);
 const camera=new THREE.PerspectiveCamera(46,1,.1,100);
 const M={
- marble:new THREE.MeshStandardMaterial({color:0x2b2620,roughness:.22,metalness:.12}),
+ marble:new THREE.MeshPhysicalMaterial({color:0x2b2620,roughness:.1,metalness:.05,clearcoat:.7,clearcoatRoughness:.18,envMapIntensity:.9}),
  wall:new THREE.MeshStandardMaterial({color:0x3a332a,roughness:.92}),
  wallDark:new THREE.MeshStandardMaterial({color:0x241f18,roughness:.95}),
  ivory:new THREE.MeshStandardMaterial({color:0xe9dfca,roughness:.85}),
- cream:new THREE.MeshStandardMaterial({color:0xd9c9a8,roughness:.9}),
- gold:new THREE.MeshStandardMaterial({color:0xb08d57,roughness:.3,metalness:.9}),
+ cream:new THREE.MeshPhysicalMaterial({color:0xd9c9a8,roughness:.92,sheen:.7,sheenColor:new THREE.Color(0xffe9c4),sheenRoughness:.55}),
+ gold:new THREE.MeshStandardMaterial({color:0xc39a5b,roughness:.22,metalness:1,envMapIntensity:1.25}),
  brass:new THREE.MeshStandardMaterial({color:0xc9a86a,roughness:.35,metalness:.85}),
- black:new THREE.MeshStandardMaterial({color:0x0d0c0b,roughness:.18,metalness:.35}),
+ black:new THREE.MeshPhysicalMaterial({color:0x0d0c0b,roughness:.12,metalness:.2,clearcoat:1,clearcoatRoughness:.08,envMapIntensity:1.1}),
  wood:new THREE.MeshStandardMaterial({color:0x4a3826,roughness:.65}),
  glass:new THREE.MeshStandardMaterial({color:0x9db8cc,roughness:.05,metalness:.4,transparent:true,opacity:.32}),
  glow:new THREE.MeshStandardMaterial({color:0xffd9a0,emissive:0xffb35c,emissiveIntensity:2.4}),
@@ -601,6 +650,7 @@ function box(w,h,d,mat,x,y,z,ry=0){const m=new THREE.Mesh(new THREE.BoxGeometry(
  m.position.set(x,y,z);m.rotation.y=ry;m.castShadow=true;m.receiveShadow=true;scene.add(m);return m;}
 function cyl(rt,rb,h,mat,x,y,z,seg=24){const m=new THREE.Mesh(new THREE.CylinderGeometry(rt,rb,h,seg),mat);
  m.position.set(x,y,z);m.castShadow=true;m.receiveShadow=true;scene.add(m);return m;}
+Object.values(M).forEach(m=>{if(m.envMapIntensity===1)m.envMapIntensity=.38});
 /* architecture: floor, paneled walls, columns, coffers */
 const floor=new THREE.Mesh(new THREE.PlaneGeometry(30,30),M.marble);
 floor.rotation.x=-Math.PI/2;floor.receiveShadow=true;scene.add(floor);
@@ -715,6 +765,38 @@ for(let i=0;i<dustN;i++){dustPos[i*3]=(Math.random()-.5)*16;dustPos[i*3+1]=Math.
 dustGeo.setAttribute('position',new THREE.BufferAttribute(dustPos,3));
 const dust=new THREE.Points(dustGeo,new THREE.PointsMaterial({color:0xd6bc8a,size:.045,transparent:true,opacity:.75}));
 scene.add(dust);
+/* cinematic light: moon shadows, window light shafts, glow halos, rising embers */
+moonLight.castShadow=true;
+moonLight.shadow.mapSize.set(isMobile?512:1024,isMobile?512:1024);
+Object.assign(moonLight.shadow.camera,{left:-11,right:11,top:11,bottom:-11,near:1,far:32});
+moonLight.shadow.bias=-.0004;moonLight.shadow.radius=4;
+chandLight.shadow.bias=-.0004;chandLight.shadow.radius=5;
+const shaftMat=new THREE.MeshBasicMaterial({color:0xd9c9a0,transparent:true,opacity:.055,
+ blending:THREE.AdditiveBlending,depthWrite:false,side:THREE.DoubleSide});
+const shafts=[];
+for(const x of[-5.7,0,5.7]){const sh=new THREE.Mesh(new THREE.PlaneGeometry(2.4,11),shaftMat);
+ sh.position.set(x-.7,3.6,-3.4);sh.rotation.set(.98,0,.12);scene.add(sh);shafts.push(sh);}
+function glowSprite(scale,color,opacity){
+ const cv=document.createElement('canvas');cv.width=cv.height=128;
+ const g=cv.getContext('2d'),gr=g.createRadialGradient(64,64,2,64,64,64);
+ gr.addColorStop(0,'rgba(255,225,170,1)');gr.addColorStop(.35,'rgba(255,190,110,.45)');
+ gr.addColorStop(1,'rgba(255,170,80,0)');g.fillStyle=gr;g.fillRect(0,0,128,128);
+ const sp=new THREE.Sprite(new THREE.SpriteMaterial({map:new THREE.CanvasTexture(cv),
+  color,transparent:true,opacity,blending:THREE.AdditiveBlending,depthWrite:false}));
+ sp.scale.set(scale,scale,1);return sp;}
+const fireGlow=glowSprite(4.6,0xff9a4d,.5);fireGlow.position.set(0,1.25,-6.7);scene.add(fireGlow);
+const chandGlow=glowSprite(6.4,0xffe2b0,.34);chandGlow.position.set(0,7,-2.4);scene.add(chandGlow);
+for(const lx of[-3.1,3.1]){const lg=glowSprite(2.2,0xffd9a0,.4);
+ lg.position.set(lx,2.05,.9);scene.add(lg);}
+const emberN=isMobile?40:90,emberPos=new Float32Array(emberN*3),emberSeed=[];
+for(let i=0;i<emberN;i++){emberSeed.push(Math.random());
+ emberPos[i*3]=(Math.random()-.5)*1.3;emberPos[i*3+1]=.4+Math.random()*2.4;
+ emberPos[i*3+2]=-7+Math.random()*.5;}
+const emberGeo=new THREE.BufferGeometry();
+emberGeo.setAttribute('position',new THREE.BufferAttribute(emberPos,3));
+const embers=new THREE.Points(emberGeo,new THREE.PointsMaterial({color:0xffb35c,size:.05,
+ transparent:true,opacity:.85,blending:THREE.AdditiveBlending,depthWrite:false}));
+scene.add(embers);
 /* catalog tags projected from 3D anchors */
 const anchors={piano:new THREE.Vector3(-4.7,2.5,-5.4),art:new THREE.Vector3(-5.7,6.1,-7.6),
  sofa:new THREE.Vector3(0,2.3,.6)};
@@ -733,15 +815,26 @@ function applyStyle(name){style=STYLES[name];
   b.classList.toggle('on',b.dataset.style===name));}
 document.querySelectorAll('.style-switch button').forEach(b=>
  b.addEventListener('click',()=>applyStyle(b.dataset.style)));
-/* drag to look around */
-let yaw=0,pitch=0,tYaw=0,tPitch=0,drag=false,sx=0,sy=0,vYaw=0,vPitch=0;
-canvas.addEventListener('pointerdown',e=>{drag=true;sx=e.clientX;sy=e.clientY;canvas.setPointerCapture(e.pointerId)});
-canvas.addEventListener('pointermove',e=>{if(!drag)return;
- const dx=e.clientX-sx,dy=e.clientY-sy;vYaw=-dx*.0032;vPitch=-dy*.0024;
- tYaw=Math.max(-.85,Math.min(.85,tYaw+vYaw));
- tPitch=Math.max(-.32,Math.min(.38,tPitch+vPitch));sx=e.clientX;sy=e.clientY;});
-['pointerup','pointercancel'].forEach(ev=>canvas.addEventListener(ev,()=>drag=false));
-function resize(){const w=hero.clientWidth,h=hero.clientHeight;
+/* drag to look around — hard limits so the camera never leaves the room
+   (walls at x=±9, staircase rail x≈6.3; earlier ±.85 yaw pushed it through) */
+const YAW_MAX=.30,PITCH_MIN=-.16,PITCH_MAX=.20;
+const clamp=(v,a,b)=>Math.max(a,Math.min(b,v));
+let yaw=0,pitch=0,tYaw=0,tPitch=0,drag=false,sx=0,sy=0,vYaw=0,vPitch=0,activePtr=null;
+canvas.addEventListener('pointerdown',e=>{
+ if(activePtr!==null)return; /* ignore second finger — multi-touch crashed drag */
+ activePtr=e.pointerId;drag=true;sx=e.clientX;sy=e.clientY;vYaw=vPitch=0;
+ try{canvas.setPointerCapture(e.pointerId)}catch(_){}});
+canvas.addEventListener('pointermove',e=>{if(!drag||e.pointerId!==activePtr)return;
+ const dx=clamp(e.clientX-sx,-60,60),dy=clamp(e.clientY-sy,-60,60);
+ vYaw=clamp(-dx*.0026,-.05,.05);vPitch=clamp(-dy*.0018,-.035,.035);
+ tYaw=clamp(tYaw+vYaw,-YAW_MAX,YAW_MAX);
+ tPitch=clamp(tPitch+vPitch,PITCH_MIN,PITCH_MAX);sx=e.clientX;sy=e.clientY;});
+['pointerup','pointercancel','lostpointercapture'].forEach(ev=>
+ canvas.addEventListener(ev,e=>{if(e.pointerId===activePtr){drag=false;activePtr=null;
+  if(ev!=='pointerup'){vYaw=vPitch=0}}}));
+canvas.addEventListener('webglcontextlost',e=>{e.preventDefault();drag=false;activePtr=null;vYaw=vPitch=0;});
+canvas.addEventListener('webglcontextrestored',()=>{try{resize()}catch(_){}});
+function resize(){const w=hero.clientWidth,h=hero.clientHeight;if(!w||!h)return;
  renderer.setSize(w,h,false);camera.aspect=w/h;
  camera.fov=camera.aspect<0.75?72:camera.aspect<1.1?60:46;
  camera.updateProjectionMatrix();}
@@ -757,19 +850,32 @@ function frame(){
  const p=reduced?0:(window.__heroProgress||0);
  const ease=p*p*(3-2*p),k=1-Math.pow(.0018,dt);
  if(!drag&&(Math.abs(vYaw)>.0002||Math.abs(vPitch)>.0002)){
-  tYaw=Math.max(-.85,Math.min(.85,tYaw+vYaw));tPitch=Math.max(-.32,Math.min(.38,tPitch+vPitch));
-  vYaw*=.94;vPitch*=.94;}
+  tYaw=clamp(tYaw+vYaw,-YAW_MAX,YAW_MAX);tPitch=clamp(tPitch+vPitch,PITCH_MIN,PITCH_MAX);
+  vYaw*=.90;vPitch*=.90;}
  yaw+=(tYaw-yaw)*k;pitch+=(tPitch-pitch)*k;
  const sway=reduced?0:Math.sin(t*.22)*.05;
- const dist=(camera.aspect<0.75?19.5:15.5)-ease*(camera.aspect<0.75?10.5:8.6),baseYaw=sway+ease*.34;
- camera.position.set(Math.sin(baseYaw+yaw)*dist,3.4-ease*.9+pitch*4,Math.cos(baseYaw+yaw)*dist-2.2);
- camera.lookAt(Math.sin(yaw)*4,2.5+pitch*5,-4.5);
+ const dist=(camera.aspect<0.75?17.5:15.5)-ease*(camera.aspect<0.75?8.5:8.6),baseYaw=sway*.6+ease*.22;
+ camera.position.set(
+  clamp(Math.sin(baseYaw+yaw)*dist,-5.4,5.4),
+  clamp(3.4-ease*.9+pitch*3,1.7,4.6),
+  clamp(Math.cos(baseYaw+yaw)*dist-2.2,-1.5,16));
+ camera.lookAt(clamp(Math.sin(yaw)*3,-2.4,2.4),clamp(2.5+pitch*4,1.8,3.4),-4.5);
+ if(!reduced)camera.rotation.z+=Math.sin(t*.35)*.0035;
  renderer.toneMappingExposure+=(style.exp-renderer.toneMappingExposure)*.05;
  fire.intensity=style.fire*(0.86+Math.sin(t*11)*.09+Math.sin(t*23)*.06);
  chandLight.intensity=style.chand*(0.97+Math.sin(t*1.7)*.03);
  flames.forEach((f,i)=>{f.scale.y=.85+Math.sin(t*13+i*1.7)*.28;f.rotation.z=Math.sin(t*9+i)*.14;});
  chand.rotation.y=reduced?0:t*.045;
  dust.rotation.y=reduced?0:t*.012;dust.position.y=reduced?0:Math.sin(t*.3)*.16;
+ if(!reduced){shaftMat.opacity=.045+Math.sin(t*.4)*.014;
+  fireGlow.material.opacity=.42+Math.sin(t*9.3)*.07+Math.sin(t*17.7)*.05;
+  chandGlow.material.opacity=.3+Math.sin(t*1.7)*.035;
+  const ep=emberGeo.attributes.position;
+  for(let i=0;i<emberN;i++){let y=ep.getY(i)+dt*(.35+emberSeed[i]*.5);
+   if(y>3.1)y=.4;ep.setY(i,y);
+   ep.setX(i,ep.getX(i)+Math.sin(t*2+i)*.0012);}
+  ep.needsUpdate=true;
+  crystals.forEach((c,i)=>{c.material.emissiveIntensity=1.25+Math.sin(t*2.6+i*1.93)*.75;});}
  const w=hero.clientWidth,h=hero.clientHeight;
  for(const el of tagEls){v.copy(anchors[el.dataset.tag]).project(camera);
   const vis=v.z<1&&p>.12;

@@ -193,6 +193,34 @@ footer{background:var(--black);color:rgba(244,238,225,.48);border-top:1px solid 
 .sticky-cta{display:none}
 @media(max-width:760px){section{padding:96px 0}
 .sticky-cta{display:block;position:fixed;left:16px;right:16px;bottom:16px;z-index:70;background:var(--gold);color:#0a0908;text-align:center;padding:17px;border-radius:999px;font-size:10px;letter-spacing:.3em;text-transform:uppercase;font-weight:500;box-shadow:0 18px 42px rgba(0,0,0,.4)}}
+
+/* ——— mobile + PC polish ——— */
+@media(max-width:760px){
+ .nav{padding:22px 6vw}.logo{font-size:18px}
+ .hero h1{font-size:clamp(40px,12.5vw,58px);margin:20px 0 18px}
+ .hero p{font-size:15.5px;max-width:100%}
+ .hero-copy{bottom:17svh}
+ .hero-cta{margin-top:30px;flex-direction:column;align-items:flex-start;gap:12px}
+ .hero-cta .btn{padding:15px 30px}
+ .tag3d{display:none}
+ .scroll-cue{display:none}
+ .style-switch{top:88px}
+ h2{font-size:clamp(36px,10vw,48px)}
+ section{padding:84px 0}
+ .split{margin-bottom:56px;gap:26px}
+ .stats div{padding:40px 22px}
+ .plan{padding:52px 30px}.plan .price{font-size:64px}
+ .feat{padding:42px 28px}
+ .room{padding:24px 18px}
+ .tabs{gap:20px}
+ summary{font-size:23px}
+ .final{padding:120px 0 150px}
+ table{display:block;overflow-x:auto;-webkit-overflow-scrolling:touch}
+ th,td{white-space:nowrap}
+ td:first-child{white-space:normal;min-width:130px}
+}
+@media(min-width:1600px){.wrap{max-width:1400px}.hero h1{font-size:132px}}
+@media(hover:none){.plan:hover{transform:none}}
 </style>
 </head>
 <body id="top">
@@ -621,7 +649,9 @@ canvas.addEventListener('pointermove',e=>{if(!drag)return;
  tPitch=Math.max(-.32,Math.min(.38,tPitch-(e.clientY-sy)*.0024));sx=e.clientX;sy=e.clientY;});
 ['pointerup','pointercancel'].forEach(ev=>canvas.addEventListener(ev,()=>drag=false));
 function resize(){const w=hero.clientWidth,h=hero.clientHeight;
- renderer.setSize(w,h,false);camera.aspect=w/h;camera.updateProjectionMatrix();}
+ renderer.setSize(w,h,false);camera.aspect=w/h;
+ camera.fov=camera.aspect<0.75?72:camera.aspect<1.1?60:46;
+ camera.updateProjectionMatrix();}
 addEventListener('resize',resize);resize();
 const clock=new THREE.Clock(),v=new THREE.Vector3();
 function frame(){
@@ -630,7 +660,7 @@ function frame(){
  const ease=p*p*(3-2*p);
  yaw+=(tYaw-yaw)*.06;pitch+=(tPitch-pitch)*.06;
  const sway=reduced?0:Math.sin(t*.22)*.05;
- const dist=15.5-ease*8.6,baseYaw=sway+ease*.34;
+ const dist=(camera.aspect<0.75?19.5:15.5)-ease*(camera.aspect<0.75?10.5:8.6),baseYaw=sway+ease*.34;
  camera.position.set(Math.sin(baseYaw+yaw)*dist,3.4-ease*.9+pitch*4,Math.cos(baseYaw+yaw)*dist-2.2);
  camera.lookAt(Math.sin(yaw)*4,2.5+pitch*5,-4.5);
  fire.intensity=style.fire*(0.86+Math.sin(t*11)*.09+Math.sin(t*23)*.06);

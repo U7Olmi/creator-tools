@@ -546,8 +546,16 @@ th,td{overflow-wrap:anywhere}
 <div class="final" id="book"><div class="wrap reveal">
 <div class="eyebrow">Start with a quote — pay later</div>
 <h2>Before the bad day,<br><em>not after it.</em></h2>
-<p>Email your home size and city/state. We reply with your confirmed quote and filming checklist. Do not send videos, documents or passwords until we reply with your private upload link.</p>
-<a class="btn btn-gold" href="mailto:senoritasaraemail@gmail.com?subject=Home%20Inventory%20Booking&body=Home%20size%20(bedrooms)%3A%0ACity%2Fstate%3A%0AAnything%20special%20(collections%2C%20garage%2C%20storage)%3A">Email to book — quote first, pay later</a>
+<p>Fill this in — it opens your email with everything ready to send. We reply with your confirmed quote and filming checklist. Do not send videos, documents or passwords until we reply with your private upload link.</p>
+<form id="quoteForm" style="max-width:560px;margin:28px auto;text-align:left;display:grid;gap:12px">
+<label>Home size (bedrooms)<input required name="size" placeholder="e.g. 3-bedroom house" style="width:100%;padding:14px;border-radius:10px;border:1px solid #999"></label>
+<label>City / state<input required name="city" placeholder="e.g. Austin, TX" style="width:100%;padding:14px;border-radius:10px;border:1px solid #999"></label>
+<label>Anything special (collections, garage, storage)<textarea name="notes" rows="3" style="width:100%;padding:14px;border-radius:10px;border:1px solid #999"></textarea></label>
+<button class="btn btn-gold" type="submit">Email to book — quote first, pay later</button>
+</form>
+<script>
+document.getElementById('quoteForm').addEventListener('submit',function(e){e.preventDefault();var f=new FormData(this);var src=new URLSearchParams(location.search).get('utm_source')||'website';var body='Home size: '+f.get('size')+'\nCity/state: '+f.get('city')+'\nAnything special: '+(f.get('notes')||'')+'\nSource: '+src;location.href='mailto:senoritasaraemail@gmail.com?subject='+encodeURIComponent('Home Inventory Booking')+'&body='+encodeURIComponent(body);});
+</script>
 <p style="margin-top:36px;font-size:12px;letter-spacing:.3em;text-transform:uppercase;color:rgba(246,241,231,.5)">Flat $149–$399 · Annual update $49/year · Anywhere in the US</p>
 </div></div>
 

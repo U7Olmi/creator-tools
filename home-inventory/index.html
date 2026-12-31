@@ -357,6 +357,25 @@ th,td{overflow-wrap:anywhere}
 .hero-copy{bottom:8svh;max-height:calc(100svh - 120px)}
 .hero h1{font-size:clamp(44px,6.2vw,86px);line-height:1.02}
 @media(max-height:760px){.hero h1{font-size:clamp(38px,5vw,64px)}.hero-copy{bottom:6svh}}
+
+/* SMOOTH PERFECT 2026-12-31 */
+html{scroll-padding-top:84px;-webkit-tap-highlight-color:transparent}
+body{font-size:16px}
+section,.final{content-visibility:auto;contain-intrinsic-size:auto 900px}
+.btn,button,summary,.tabs button{min-height:48px}
+.btn{display:inline-flex;align-items:center;justify-content:center}
+input,textarea,select{font-size:16px!important;font-family:inherit;background:#fffdf6;color:#161310}
+input:focus,textarea:focus{outline:2px solid var(--gold);outline-offset:2px}
+#quoteForm label{font-size:14px;letter-spacing:.04em}
+a,button{-webkit-tap-highlight-color:transparent}
+@media(max-width:760px){
+ .btn,.style-switch button,.tag3d{backdrop-filter:none}
+ .film-grain{display:none}
+ header{mix-blend-mode:normal;text-shadow:0 1px 12px rgba(0,0,0,.55)}
+ .reveal{transition-duration:.55s}
+ section,.final{contain-intrinsic-size:auto 700px}
+}
+@media(prefers-reduced-motion:reduce){*,*::before,*::after{animation-duration:.01ms!important;transition-duration:.01ms!important}}
 </style>
 <script type="application/ld+json">{"@context":"https://schema.org","@type":"WebSite","@id":"https://u7olmi.github.io/creator-tools/home-inventory/#website","name":"Remote Home Inventory Service","alternateName":"Remote Home Inventory","url":"https://u7olmi.github.io/creator-tools/home-inventory/","publisher":{"@type":"Organization","@id":"https://u7olmi.github.io/creator-tools/home-inventory/#organization","name":"Remote Home Inventory Service","url":"https://u7olmi.github.io/creator-tools/home-inventory/","logo":"https://u7olmi.github.io/creator-tools/home-inventory/share.jpg"}}</script>
 </head>
@@ -636,13 +655,14 @@ import * as THREE from 'three';
 import {RoomEnvironment} from 'three/addons/environments/RoomEnvironment.js';
 const canvas=document.getElementById('scene'),hero=document.getElementById('hero');
 const reduced=matchMedia('(prefers-reduced-motion: reduce)').matches;
+const isMobileEarly=matchMedia('(max-width:760px)').matches||navigator.hardwareConcurrency<=4;
 let renderer;
-try{renderer=new THREE.WebGLRenderer({canvas,antialias:true,alpha:true});}
+try{renderer=new THREE.WebGLRenderer({canvas,antialias:!isMobileEarly,alpha:true,powerPreference:'high-performance'});}
 catch(e){canvas.style.display='none';throw e;}
 const isMobile=matchMedia('(max-width:760px)').matches||navigator.hardwareConcurrency<=4;
-renderer.setPixelRatio(Math.min(devicePixelRatio,isMobile?1.5:2));
+renderer.setPixelRatio(Math.min(devicePixelRatio,isMobile?1.25:1.75));
 renderer.powerPreference='high-performance';
-renderer.shadowMap.enabled=true;renderer.shadowMap.type=THREE.PCFSoftShadowMap;
+renderer.shadowMap.enabled=!isMobile;renderer.shadowMap.type=THREE.PCFSoftShadowMap;
 renderer.toneMapping=THREE.ACESFilmicToneMapping;renderer.toneMappingExposure=1.12;
 const scene=new THREE.Scene();
 try{const pmrem=new THREE.PMREMGenerator(renderer);
